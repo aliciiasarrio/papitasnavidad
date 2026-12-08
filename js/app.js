@@ -241,6 +241,95 @@
 
 
   // =========================================================
+  // JOC 2: DECORA L'AVET
+  // Les posicions es guarden en % de la foto: així valen per a qualsevol pantalla.
+  // =========================================================
+  const seccioArbre = document.getElementById('arbre');
+  const avet = document.getElementById('avet');
+  const capaAdorns = document.getElementById('adorns');
+  const MAX_ADORNS = 40;
+
+  // la forma de l'avet, simplificada en un triangle (en % de la foto)
+  const PUNTA = { x: 55, y: 5 };
+  const BASE = { y: 80, esquerra: 13, dreta: 84 };
+
+  function dinsAvet(x, y) {
+    if (y < PUNTA.y || y > BASE.y) return false;
+    const t = (y - PUNTA.y) / (BASE.y - PUNTA.y);      // 0 a la punta, 1 a la base
+    return x >= lerp(PUNTA.x, BASE.esquerra, t) && x <= lerp(PUNTA.x, BASE.dreta, t);
+  }
+
+  // un punt a l'atzar dins de les branques
+  function puntAtzar() {
+    let x;
+    let y;
+    do {
+      x = atzar(10, 90);
+      y = atzar(9, 78);
+    } while (!dinsAvet(x, y));
+    return { x, y };
+  }
+
+  let estatAvet = memoria.llig('nadal-avet', { adorns: [], llums: false, estrella: false });
+
+  function penja(adorn) {
+    const penjat = document.createElement('span');
+    penjat.className = 'penjat';
+    penjat.dataset.tipus = adorn.tipus;
+    penjat.style.left = `${adorn.x}%`;
+    penjat.style.top = `${adorn.y}%`;
+    // cada adorn es gronxa a un ritme distint
+    penjat.style.animationDelay = `0s, ${atzar(-3, 0).toFixed(2)}s`;
+    penjat.innerHTML = `<img src="img/retalls/${adorn.tipus}.webp" alt="">`;
+    capaAdorns.appendChild(penjat);
+  }
+
+  function comptaAdorns() {
+    const n = estatAvet.adorns.length;
+    document.getElementById('adornsCompte').textContent = n;
+    document.getElementById('adornsText').textContent = n === 1 ? 'adorn penjat' : 'adorns penjats';
+  }
+
+  function afegeixAdorn(x, y) {
+    const tipus = document.querySelector('input[name="adorn"]:checked').value;
+    const adorn = { tipus, x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 };
+    estatAvet.adorns.push(adorn);
+    if (estatAvet.adorns.length > MAX_ADORNS) {      // si n'hi ha massa, se'n va el més antic
+      estatAvet.adorns.shift();
+      capaAdorns.firstElementChild.remove();
+    }
+    penja(adorn);
+    comptaAdorns();
+    memoria.guarda('nadal-avet', estatAvet);
+  }
+
+  avet.addEventListener('click', (e) => {
+    const caixa = avet.getBoundingClientRect();
+    const x = ((e.clientX - caixa.left) / caixa.width) * 100;
+    const y = ((e.clientY - caixa.top) / caixa.height) * 100;
+    if (dinsAvet(x, y)) afegeixAdorn(x, y);
+  });
+  // amb el teclat: Intro penja l'adorn en una branca a l'atzar
+  avet.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    const p = puntAtzar();
+    afegeixAdorn(p.x, p.y);
+  });
+
+  document.getElementById('botoBuida').addEventListener('click', () => {
+    estatAvet.adorns = [];
+    capaAdorns.innerHTML = '';
+    comptaAdorns();
+    memoria.guarda('nadal-avet', estatAvet);
+  });
+
+  // com estava l'avet l'última vegada
+  estatAvet.adorns.forEach(penja);
+  comptaAdorns();
+
+
+  // =========================================================
   // APARICIÓ DELS TÍTOLS EN ENTRAR A LA PANTALLA
   // =========================================================
   const observadorRevela = new IntersectionObserver((entrades) => {

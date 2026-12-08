@@ -9,7 +9,7 @@
   <!-- Clash Display (títols) + Switzer (text), de Fontshare -->
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&f[]=switzer@400,500,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/estils.css?v=3">
+  <link rel="stylesheet" href="css/estils.css?v=4">
 </head>
 <body>
 
@@ -82,11 +82,45 @@
     </section>
 
 
+    <!-- ===== JOC 2: DECORA L’AVET ===== -->
+    <section class="arbre" id="arbre">
+      <div class="arbre__cap revela">
+        <p class="kicker">Joc 02 · L’arbre</p>
+        <h2 class="titol-seccio">Decora<br>l’avet</h2>
+        <p class="cap-seccio__intro">Tria un adorn i toca les branques per a penjar-lo.</p>
+      </div>
+
+      <fieldset class="safata">
+          <legend>Adorn</legend>
+          <label class="safata__adorn"><input type="radio" name="adorn" value="bola" checked><img src="img/retalls/bola.webp" alt=""><span>Bola</span></label>
+          <label class="safata__adorn"><input type="radio" name="adorn" value="bola-rosa"><img src="img/retalls/bola-rosa.webp" alt=""><span>Bola rosa</span></label>
+          <label class="safata__adorn"><input type="radio" name="adorn" value="campaneta"><img src="img/retalls/campaneta.webp" alt=""><span>Campana</span></label>
+          <label class="safata__adorn"><input type="radio" name="adorn" value="angel"><img src="img/retalls/angel.webp" alt=""><span>Àngel</span></label>
+          <label class="safata__adorn"><input type="radio" name="adorn" value="ninot"><img src="img/retalls/ninot.webp" alt=""><span>Ninot</span></label>
+          <label class="safata__adorn"><input type="radio" name="adorn" value="taronja"><img src="img/retalls/taronja.webp" alt=""><span>Taronja</span></label>
+      </fieldset>
+
+      <div class="arbre__accions">
+        <div class="arbre__botons">
+          <button class="enllac" id="botoBuida" type="button">Buida l’arbre</button>
+        </div>
+        <p class="arbre__compte"><b id="adornsCompte">0</b> <span id="adornsText">adorns penjats</span></p>
+      </div>
+
+      <div class="arbre__escena">
+        <div class="avet" id="avet" tabindex="0" role="button" aria-label="Avet: toca’l, o prem Intro, per a penjar-hi l’adorn triat">
+          <img class="avet__foto" src="img/avet.webp" alt="">
+          <div class="avet__adorns" id="adorns"></div>
+        </div>
+      </div>
+    </section>
+
+
   </main>
 
   <!-- avís curt -->
   <p class="avis" id="avis" role="status" aria-live="polite"></p>
 
-  <script src="js/app.js?v=3"></script>
+  <script src="js/app.js?v=4"></script>
 </body>
 </html>
