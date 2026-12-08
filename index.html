@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ca">
 <head>
   <meta charset="UTF-8">
@@ -9,9 +9,34 @@
   <!-- Clash Display (títols) + Switzer (text), de Fontshare -->
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&f[]=switzer@400,500,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/estils.css?v=1">
+  <link rel="stylesheet" href="css/estils.css?v=2">
 </head>
 <body>
+
+  <div class="progres" id="progres" aria-hidden="true"></div>
+
+  <!-- ===== BARRA SUPERIOR ===== -->
+  <header class="barra" id="barra" data-tema="clar">
+    <a class="barra__marca" href="#inici">Nadal <span>·</span> València</a>
+    <nav class="barra__nav" aria-label="Seccions">
+      <a href="#calendari">Calendari</a>
+      <a href="#arbre">L’arbre</a>
+      <a href="#desitjos">Desitjos</a>
+    </nav>
+    <!-- compte enrere: botó que obri un panell amb les tres dates -->
+    <div class="compte" id="compte">
+      <button class="compte__boto" id="compteBoto" type="button" aria-expanded="false" aria-controls="comptePanell">
+        <span class="compte__punt" aria-hidden="true"></span>
+        <span id="compteResum">Compte enrere</span>
+        <span class="compte__fletxa" aria-hidden="true"></span>
+      </button>
+      <div class="compte__panell" id="comptePanell" hidden>
+        <p class="compte__titol">Compte enrere</p>
+        <ol class="compte__llista" id="compteLlista"></ol>
+        <p class="compte__peu">Toca el + per a guardar la data al calendari del mòbil.</p>
+      </div>
+    </div>
+  </header>
 
   <main>
   </main>
@@ -19,6 +44,6 @@
   <!-- avís curt -->
   <p class="avis" id="avis" role="status" aria-live="polite"></p>
 
-  <script src="js/app.js?v=1"></script>
+  <script src="js/app.js?v=2"></script>
 </body>
 </html>

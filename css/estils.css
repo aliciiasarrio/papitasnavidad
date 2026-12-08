@@ -1,6 +1,7 @@
-﻿/* =========================================================
+/* =========================================================
    Nadal a València · full d'estils
    Tipografia: Clash Display (títols) + Switzer (text)
+   Les imatges dels jocs són fotos retallades (sense fons).
    ========================================================= */
 
 :root {
@@ -45,7 +46,7 @@ a { color: inherit; }
 h1, h2, h3, p, ol, ul, fieldset { margin: 0; }
 button, input, textarea { font: inherit; }
 
-a:focus-visible, button:focus-visible, textarea:focus-visible, summary:focus-visible {
+a:focus-visible, button:focus-visible, textarea:focus-visible, summary:focus-visible, .avet:focus-visible {
   outline: 2px solid var(--roig);
   outline-offset: 3px;
 }
@@ -100,6 +101,7 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, summary:focus-vis
 .boto--roig { background: var(--roig); border-color: var(--roig); color: var(--paper); }
 .boto--roig:hover { background: var(--roig-fosc); border-color: var(--roig-fosc); }
 
+/* botó que sembla un enllaç */
 .enllac {
   padding: 0;
   border: 0;
@@ -116,6 +118,7 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, summary:focus-vis
 }
 .enllac:hover { opacity: 1; color: var(--roig); }
 
+/* només per als lectors de pantalla */
 .amagat {
   position: absolute;
   width: 1px; height: 1px;
@@ -124,6 +127,7 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, summary:focus-vis
   white-space: nowrap;
 }
 
+/* aparició suau en entrar a la pantalla */
 .revela {
   opacity: 0;
   transform: translateY(28px);
@@ -131,6 +135,19 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, summary:focus-vis
 }
 .revela.visible { opacity: 1; transform: none; }
 
+/* ---------- Línia de progrés ---------- */
+.progres {
+  position: fixed;
+  top: 0; left: 0;
+  z-index: 200;
+  height: 2px;
+  width: 100%;
+  background: var(--roig);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* avís curt a baix de la pantalla */
 .avis {
   position: fixed;
   left: 50%;
@@ -149,7 +166,178 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, summary:focus-vis
 }
 .avis.visible { opacity: 1; translate: -50% 0; }
 
+
+/* =========================================================
+   BARRA SUPERIOR
+   ========================================================= */
+.barra {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  height: 64px;
+  padding: 0 var(--marge);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  font-size: .85rem;
+  font-weight: 500;
+  color: var(--tinta);
+  border-bottom: 1px solid transparent;
+  transition: color .35s, background-color .35s, border-color .35s;
+}
+.barra[data-tema="fosc"] { color: var(--paper); }
+.barra--fons[data-tema="clar"] { background: var(--paper); border-color: var(--linia); }
+.barra--fons[data-tema="fosc"] { background: var(--tinta); border-color: var(--linia-clara); }
+
+.barra__marca {
+  font: 600 1.05rem var(--display);
+  letter-spacing: -.01em;
+  text-decoration: none;
+}
+.barra__marca span { color: var(--roig); }
+
+.barra__nav { display: flex; gap: 1.6rem; }
+.barra__nav a {
+  text-decoration: none;
+  opacity: .72;
+  background: linear-gradient(var(--roig), var(--roig)) left bottom / 0 1.5px no-repeat;
+  padding-bottom: 2px;
+  transition: opacity .25s, background-size .35s var(--suau);
+}
+.barra__nav a:hover { opacity: 1; background-size: 100% 1.5px; }
+
+/* ---------- Compte enrere (component) ---------- */
+.compte { position: relative; justify-self: end; }
+
+.compte__boto {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .45rem .85rem .45rem .7rem;
+  border: 1px solid rgba(18, 20, 19, .22);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-size: .82rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color .25s, color .25s, border-color .25s;
+}
+.barra[data-tema="fosc"] .compte__boto { border-color: rgba(243, 238, 228, .35); }
+.compte__boto b { font-weight: 600; }
+.compte__boto:hover, .compte__boto[aria-expanded="true"] {
+  background: var(--roig);
+  border-color: var(--roig);
+  color: var(--paper);
+}
+
+/* puntet que batega: el compte està viu */
+.compte__punt {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--roig);
+  animation: batec 2s infinite;
+}
+.compte__boto:hover .compte__punt, .compte__boto[aria-expanded="true"] .compte__punt { background: var(--or); animation: none; }
+@keyframes batec {
+  0% { box-shadow: 0 0 0 0 rgba(193, 39, 45, .6); }
+  70%, 100% { box-shadow: 0 0 0 7px rgba(193, 39, 45, 0); }
+}
+
+/* fletxa feta amb dues vores d'un quadrat girat */
+.compte__fletxa {
+  width: 6px; height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform .3s var(--suau);
+}
+.compte__boto[aria-expanded="true"] .compte__fletxa { transform: translateY(1px) rotate(-135deg); }
+
+.compte__panell {
+  position: absolute;
+  right: 0;
+  top: calc(100% + .7rem);
+  width: min(24rem, calc(100vw - 2rem));
+  padding: 1rem 1.1rem .5rem;
+  background: var(--paper);
+  color: var(--tinta);
+  border: 1px solid var(--linia);
+  box-shadow: 0 24px 60px rgba(18, 20, 19, .3);
+}
+.compte__panell:not([hidden]) { animation: desplega .35s var(--suau); }
+@keyframes desplega { from { opacity: 0; transform: translateY(-8px); } }
+
+.compte__titol, .compte__peu { font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.compte__titol { color: var(--roig); margin-bottom: .3rem; }
+.compte__llista { list-style: none; padding: 0; }
+.compte__peu { padding: .7rem 0 .4rem; border-top: 1px solid var(--linia); color: var(--gris); letter-spacing: .02em; text-transform: none; font-weight: 500; }
+
+.fita {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  gap: .85rem;
+  align-items: start;
+  padding: .9rem 0;
+  border-top: 1px solid var(--linia);
+}
+/* foto retallada dins d'un cercle, en lloc d'una icona */
+.fita__foto {
+  width: 46px; height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--paper-2);
+  transition: background-color .3s;
+}
+.fita__foto img { width: 74%; height: 74%; object-fit: contain; }
+.fita--propera .fita__foto { background: var(--roig); }
+.fita__nom { font: 600 1.08rem/1.1 var(--display); }
+.fita__data { font-size: .78rem; color: var(--gris); margin-top: .15rem; }
+
+/* el rellotge: cada xifra fa un saltet quan canvia */
+.fita__rellotge { display: flex; gap: .65rem; margin-top: .55rem; }
+.fita__rellotge span { display: flex; align-items: baseline; gap: .12rem; font-size: .72rem; color: var(--gris); }
+.fita__rellotge b {
+  display: inline-block;
+  min-width: 2ch;
+  text-align: right;
+  font: 600 1.3rem/1 var(--display);
+  font-variant-numeric: tabular-nums;
+  color: var(--tinta);
+}
+.fita__rellotge b.canvi { animation: salta .4s var(--suau); }
+@keyframes salta { from { transform: translateY(-45%); opacity: .15; } }
+.fita__arribat { margin-top: .5rem; font-weight: 600; color: var(--roig); }
+
+.fita__barra { height: 3px; margin-top: .65rem; background: var(--linia); overflow: hidden; }
+.fita__barra span { display: block; height: 100%; background: var(--roig); }
+
+.fita__afegir {
+  width: 36px; height: 36px;
+  border: 1px solid var(--linia);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--tinta);
+  font: 500 1.3rem/1 var(--display);
+  cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s, transform .2s;
+}
+.fita__afegir:hover { background: var(--tinta); border-color: var(--tinta); color: var(--paper); transform: scale(1.06); }
+
+
+/* =========================================================
+   PANTALLES MÉS XICOTETES
+   ========================================================= */
 @media (max-width: 899px) {
+  .barra { grid-template-columns: auto 1fr; height: 56px; }
+  .barra__nav { display: none; }
+  .compte__boto { padding: .4rem .65rem; font-size: .76rem; }
+  .compte__qui { display: none; }
+  .compte__panell { position: fixed; top: 64px; right: 1rem; left: 1rem; width: auto; }
+
   .cap-seccio { grid-template-columns: 1fr; row-gap: 1rem; }
 }
 
