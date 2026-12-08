@@ -1,0 +1,160 @@
+﻿/* =========================================================
+   Nadal a València · full d'estils
+   Tipografia: Clash Display (títols) + Switzer (text)
+   ========================================================= */
+
+:root {
+  --tinta: #121413;
+  --paper: #f3eee4;
+  --paper-2: #e9e2d4;
+  --roig: #c1272d;        /* roig de Nadal */
+  --roig-fosc: #8c1c22;
+  --verd: #1f6b40;        /* verd d'avet */
+  --pi: #173d2a;          /* verd fosc */
+  --or: #d8a83f;          /* daurat */
+  --nit: #0d1b26;
+
+  --gris: rgba(18, 20, 19, .62);
+  --gris-clar: rgba(243, 238, 228, .66);
+  --linia: rgba(18, 20, 19, .16);
+  --linia-clara: rgba(243, 238, 228, .2);
+
+  --display: "Clash Display", "Helvetica Neue", Arial, sans-serif;
+  --text: "Switzer", "Helvetica Neue", Arial, sans-serif;
+
+  --marge: clamp(1.1rem, 4vw, 3.5rem);
+  --ample: 1400px;
+  --suau: cubic-bezier(.16, 1, .3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--tinta);
+  font: 400 1rem/1.5 var(--text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, p, ol, ul, fieldset { margin: 0; }
+button, input, textarea { font: inherit; }
+
+a:focus-visible, button:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--roig);
+  outline-offset: 3px;
+}
+
+.fosc .kicker { color: var(--or); }
+.fosc { background: var(--tinta); color: var(--paper); }
+
+/* ---------- Peces comunes ---------- */
+.kicker {
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--verd);
+  margin-bottom: .9rem;
+}
+
+.titol-seccio {
+  font: 600 clamp(2.4rem, 5.4vw, 5rem)/.95 var(--display);
+  letter-spacing: -.025em;
+}
+
+.cap-seccio {
+  max-width: var(--ample);
+  margin: 0 auto clamp(2.5rem, 5vw, 4rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+  align-items: end;
+  column-gap: 3rem;
+}
+.cap-seccio .kicker { grid-column: 1 / -1; }
+.cap-seccio__intro { color: var(--gris); font-size: 1.05rem; line-height: 1.5; }
+.fosc .cap-seccio__intro { color: var(--gris-clar); }
+
+.boto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .75rem 1.3rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .25s, color .25s, border-color .25s, transform .2s;
+}
+.boto:hover { background: var(--tinta); border-color: var(--tinta); color: var(--paper); }
+.fosc .boto:hover { background: var(--paper); border-color: var(--paper); color: var(--tinta); }
+.boto:active { transform: scale(.97); }
+.boto--roig { background: var(--roig); border-color: var(--roig); color: var(--paper); }
+.boto--roig:hover { background: var(--roig-fosc); border-color: var(--roig-fosc); }
+
+.enllac {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: .85rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  opacity: .75;
+  cursor: pointer;
+  transition: opacity .2s, color .2s;
+}
+.enllac:hover { opacity: 1; color: var(--roig); }
+
+.amagat {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.revela {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .9s var(--suau), transform .9s var(--suau);
+}
+.revela.visible { opacity: 1; transform: none; }
+
+.avis {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 160;
+  max-width: calc(100vw - 2rem);
+  padding: .75rem 1.1rem;
+  background: var(--tinta);
+  color: var(--paper);
+  font-size: .9rem;
+  font-weight: 500;
+  opacity: 0;
+  translate: -50% 1rem;
+  pointer-events: none;
+  transition: opacity .3s, translate .4s var(--suau);
+}
+.avis.visible { opacity: 1; translate: -50% 0; }
+
+@media (max-width: 899px) {
+  .cap-seccio { grid-template-columns: 1fr; row-gap: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .revela { opacity: 1; transform: none; }
+}

@@ -1,0 +1,11 @@
+﻿# Copias de seguridad (incluye webs-navidad.zip)
+*.zip
+
+# Configuración local de cada uno
+.claude/
+.vscode/
+
+# Archivos que crea el sistema operativo
+Thumbs.db
+desktop.ini
+.DS_Store
