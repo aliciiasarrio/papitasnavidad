@@ -9,7 +9,7 @@
   <!-- Clash Display (títols) + Switzer (text), de Fontshare -->
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&f[]=switzer@400,500,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/estils.css?v=4">
+  <link rel="stylesheet" href="css/estils.css?v=5">
 </head>
 <body>
 
@@ -87,7 +87,7 @@
       <div class="arbre__cap revela">
         <p class="kicker">Joc 02 · L’arbre</p>
         <h2 class="titol-seccio">Decora<br>l’avet</h2>
-        <p class="cap-seccio__intro">Tria un adorn i toca les branques per a penjar-lo.</p>
+        <p class="cap-seccio__intro">Tria un adorn i toca les branques per a penjar-lo. Quan acabes, encén els llums.</p>
       </div>
 
       <fieldset class="safata">
@@ -102,6 +102,8 @@
 
       <div class="arbre__accions">
         <div class="arbre__botons">
+          <button class="boto boto--roig" id="botoLlums" type="button" aria-pressed="false">Encén els llums</button>
+          <button class="boto" id="botoEstrella" type="button" aria-pressed="false">Posa l’estrella</button>
           <button class="enllac" id="botoBuida" type="button">Buida l’arbre</button>
         </div>
         <p class="arbre__compte"><b id="adornsCompte">0</b> <span id="adornsText">adorns penjats</span></p>
@@ -110,7 +112,9 @@
       <div class="arbre__escena">
         <div class="avet" id="avet" tabindex="0" role="button" aria-label="Avet: toca’l, o prem Intro, per a penjar-hi l’adorn triat">
           <img class="avet__foto" src="img/avet.webp" alt="">
+          <div class="avet__llums" id="llums" aria-hidden="true"></div>
           <div class="avet__adorns" id="adorns"></div>
+          <img class="avet__estrella" id="estrellaDalt" src="img/retalls/estrella.webp" alt="">
         </div>
       </div>
     </section>
@@ -121,6 +125,6 @@
   <!-- avís curt -->
   <p class="avis" id="avis" role="status" aria-live="polite"></p>
 
-  <script src="js/app.js?v=4"></script>
+  <script src="js/app.js?v=5"></script>
 </body>
 </html>

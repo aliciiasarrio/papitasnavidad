@@ -247,6 +247,10 @@
   const seccioArbre = document.getElementById('arbre');
   const avet = document.getElementById('avet');
   const capaAdorns = document.getElementById('adorns');
+  const capaLlums = document.getElementById('llums');
+  const estrellaDalt = document.getElementById('estrellaDalt');
+  const botoLlums = document.getElementById('botoLlums');
+  const botoEstrella = document.getElementById('botoEstrella');
   const MAX_ADORNS = 40;
 
   // la forma de l'avet, simplificada en un triangle (en % de la foto)
@@ -317,6 +321,42 @@
     afegeixAdorn(p.x, p.y);
   });
 
+  // els llums: 60 punts dins de l'avet que s'encenen de dalt a baix
+  const punts = Array.from({ length: 60 }, puntAtzar).sort((a, b) => a.y - b.y);
+  punts.forEach((p, i) => {
+    const llum = document.createElement('span');
+    llum.className = 'llum';
+    llum.style.left = `${p.x}%`;
+    llum.style.top = `${p.y}%`;
+    llum.style.setProperty('--retard', `${(i * 0.025).toFixed(3)}s`);
+    llum.style.animationDelay = `${atzar(-1.6, 0).toFixed(2)}s`;
+    capaLlums.appendChild(llum);
+  });
+
+  function posaLlums(encesos) {
+    estatAvet.llums = encesos;
+    seccioArbre.classList.toggle('llums', encesos);
+    seccioArbre.classList.toggle('fosc', encesos);   // la sala s'apaga
+    botoLlums.setAttribute('aria-pressed', String(encesos));
+    botoLlums.textContent = encesos ? 'Apaga els llums' : 'Encén els llums';
+  }
+
+  function posaEstrella(posada) {
+    estatAvet.estrella = posada;
+    estrellaDalt.classList.toggle('posada', posada);
+    botoEstrella.setAttribute('aria-pressed', String(posada));
+    botoEstrella.textContent = posada ? 'Lleva l’estrella' : 'Posa l’estrella';
+  }
+
+  botoLlums.addEventListener('click', () => {
+    posaLlums(!estatAvet.llums);
+    memoria.guarda('nadal-avet', estatAvet);
+    demana();                                         // la barra canvia de color
+  });
+  botoEstrella.addEventListener('click', () => {
+    posaEstrella(!estatAvet.estrella);
+    memoria.guarda('nadal-avet', estatAvet);
+  });
   document.getElementById('botoBuida').addEventListener('click', () => {
     estatAvet.adorns = [];
     capaAdorns.innerHTML = '';
@@ -326,6 +366,8 @@
 
   // com estava l'avet l'última vegada
   estatAvet.adorns.forEach(penja);
+  posaLlums(estatAvet.llums);
+  posaEstrella(estatAvet.estrella);
   comptaAdorns();
 
 
