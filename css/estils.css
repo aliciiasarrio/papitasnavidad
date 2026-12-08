@@ -1,6 +1,7 @@
-﻿/* =========================================================
+/* =========================================================
    Nadal a València · full d'estils
    Tipografia: Clash Display (títols) + Switzer (text)
+   Les imatges dels jocs són fotos retallades (sense fons).
    ========================================================= */
 
 :root {
@@ -45,7 +46,7 @@ a { color: inherit; }
 h1, h2, h3, p, ol, ul, fieldset { margin: 0; }
 button, input, textarea { font: inherit; }
 
-a:focus-visible, button:focus-visible, textarea:focus-visible, summary:focus-visible {
+a:focus-visible, button:focus-visible, textarea:focus-visible, summary:focus-visible, .avet:focus-visible {
   outline: 2px solid var(--roig);
   outline-offset: 3px;
 }
@@ -100,6 +101,7 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, summary:focus-vis
 .boto--roig { background: var(--roig); border-color: var(--roig); color: var(--paper); }
 .boto--roig:hover { background: var(--roig-fosc); border-color: var(--roig-fosc); }
 
+/* botó que sembla un enllaç */
 .enllac {
   padding: 0;
   border: 0;
@@ -116,6 +118,7 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, summary:focus-vis
 }
 .enllac:hover { opacity: 1; color: var(--roig); }
 
+/* només per als lectors de pantalla */
 .amagat {
   position: absolute;
   width: 1px; height: 1px;
@@ -124,6 +127,7 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, summary:focus-vis
   white-space: nowrap;
 }
 
+/* aparició suau en entrar a la pantalla */
 .revela {
   opacity: 0;
   transform: translateY(28px);
@@ -131,6 +135,19 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, summary:focus-vis
 }
 .revela.visible { opacity: 1; transform: none; }
 
+/* ---------- Línia de progrés ---------- */
+.progres {
+  position: fixed;
+  top: 0; left: 0;
+  z-index: 200;
+  height: 2px;
+  width: 100%;
+  background: var(--roig);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* avís curt a baix de la pantalla */
 .avis {
   position: fixed;
   left: 50%;
@@ -149,12 +166,431 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, summary:focus-vis
 }
 .avis.visible { opacity: 1; translate: -50% 0; }
 
+
+/* =========================================================
+   BARRA SUPERIOR
+   ========================================================= */
+.barra {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  height: 64px;
+  padding: 0 var(--marge);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  font-size: .85rem;
+  font-weight: 500;
+  color: var(--tinta);
+  border-bottom: 1px solid transparent;
+  transition: color .35s, background-color .35s, border-color .35s;
+}
+.barra[data-tema="fosc"] { color: var(--paper); }
+.barra--fons[data-tema="clar"] { background: var(--paper); border-color: var(--linia); }
+.barra--fons[data-tema="fosc"] { background: var(--tinta); border-color: var(--linia-clara); }
+
+.barra__marca {
+  font: 600 1.05rem var(--display);
+  letter-spacing: -.01em;
+  text-decoration: none;
+}
+.barra__marca span { color: var(--roig); }
+
+.barra__nav { display: flex; gap: 1.6rem; }
+.barra__nav a {
+  text-decoration: none;
+  opacity: .72;
+  background: linear-gradient(var(--roig), var(--roig)) left bottom / 0 1.5px no-repeat;
+  padding-bottom: 2px;
+  transition: opacity .25s, background-size .35s var(--suau);
+}
+.barra__nav a:hover { opacity: 1; background-size: 100% 1.5px; }
+
+/* ---------- Compte enrere (component) ---------- */
+.compte { position: relative; justify-self: end; }
+
+.compte__boto {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .45rem .85rem .45rem .7rem;
+  border: 1px solid rgba(18, 20, 19, .22);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-size: .82rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color .25s, color .25s, border-color .25s;
+}
+.barra[data-tema="fosc"] .compte__boto { border-color: rgba(243, 238, 228, .35); }
+.compte__boto b { font-weight: 600; }
+.compte__boto:hover, .compte__boto[aria-expanded="true"] {
+  background: var(--roig);
+  border-color: var(--roig);
+  color: var(--paper);
+}
+
+/* puntet que batega: el compte està viu */
+.compte__punt {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--roig);
+  animation: batec 2s infinite;
+}
+.compte__boto:hover .compte__punt, .compte__boto[aria-expanded="true"] .compte__punt { background: var(--or); animation: none; }
+@keyframes batec {
+  0% { box-shadow: 0 0 0 0 rgba(193, 39, 45, .6); }
+  70%, 100% { box-shadow: 0 0 0 7px rgba(193, 39, 45, 0); }
+}
+
+/* fletxa feta amb dues vores d'un quadrat girat */
+.compte__fletxa {
+  width: 6px; height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform .3s var(--suau);
+}
+.compte__boto[aria-expanded="true"] .compte__fletxa { transform: translateY(1px) rotate(-135deg); }
+
+.compte__panell {
+  position: absolute;
+  right: 0;
+  top: calc(100% + .7rem);
+  width: min(24rem, calc(100vw - 2rem));
+  padding: 1rem 1.1rem .5rem;
+  background: var(--paper);
+  color: var(--tinta);
+  border: 1px solid var(--linia);
+  box-shadow: 0 24px 60px rgba(18, 20, 19, .3);
+}
+.compte__panell:not([hidden]) { animation: desplega .35s var(--suau); }
+@keyframes desplega { from { opacity: 0; transform: translateY(-8px); } }
+
+.compte__titol, .compte__peu { font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.compte__titol { color: var(--roig); margin-bottom: .3rem; }
+.compte__llista { list-style: none; padding: 0; }
+.compte__peu { padding: .7rem 0 .4rem; border-top: 1px solid var(--linia); color: var(--gris); letter-spacing: .02em; text-transform: none; font-weight: 500; }
+
+.fita {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  gap: .85rem;
+  align-items: start;
+  padding: .9rem 0;
+  border-top: 1px solid var(--linia);
+}
+/* foto retallada dins d'un cercle, en lloc d'una icona */
+.fita__foto {
+  width: 46px; height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--paper-2);
+  transition: background-color .3s;
+}
+.fita__foto img { width: 74%; height: 74%; object-fit: contain; }
+.fita--propera .fita__foto { background: var(--roig); }
+.fita__nom { font: 600 1.08rem/1.1 var(--display); }
+.fita__data { font-size: .78rem; color: var(--gris); margin-top: .15rem; }
+
+/* el rellotge: cada xifra fa un saltet quan canvia */
+.fita__rellotge { display: flex; gap: .65rem; margin-top: .55rem; }
+.fita__rellotge span { display: flex; align-items: baseline; gap: .12rem; font-size: .72rem; color: var(--gris); }
+.fita__rellotge b {
+  display: inline-block;
+  min-width: 2ch;
+  text-align: right;
+  font: 600 1.3rem/1 var(--display);
+  font-variant-numeric: tabular-nums;
+  color: var(--tinta);
+}
+.fita__rellotge b.canvi { animation: salta .4s var(--suau); }
+@keyframes salta { from { transform: translateY(-45%); opacity: .15; } }
+.fita__arribat { margin-top: .5rem; font-weight: 600; color: var(--roig); }
+
+.fita__barra { height: 3px; margin-top: .65rem; background: var(--linia); overflow: hidden; }
+.fita__barra span { display: block; height: 100%; background: var(--roig); }
+
+.fita__afegir {
+  width: 36px; height: 36px;
+  border: 1px solid var(--linia);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--tinta);
+  font: 500 1.3rem/1 var(--display);
+  cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s, transform .2s;
+}
+.fita__afegir:hover { background: var(--tinta); border-color: var(--tinta); color: var(--paper); transform: scale(1.06); }
+
+
+/* =========================================================
+   PORTADA: la finestra
+   ========================================================= */
+.portada { position: relative; height: 260vh; }
+
+.portada__fixa {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+/* temporada: càpsula amb les dues dates i el punt de hui */
+.temporada {
+  --fet: 0%;                       /* el JS hi posa quant de temporada ha passat */
+  position: absolute;
+  top: 84px;
+  left: var(--marge);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: .85rem;
+  padding: .5rem 1rem;
+  border: 1px solid var(--linia);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .4);
+  font-size: .8rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--gris);
+}
+.temporada__mes b {
+  margin-right: .15rem;
+  font: 600 .95rem var(--display);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--tinta);
+}
+.temporada__linia {
+  position: relative;
+  width: clamp(4rem, 9vw, 7.5rem);
+  height: 2px;
+  background: var(--linia);
+}
+.temporada__linia::before {          /* el tros de temporada que ja ha passat */
+  content: "";
+  position: absolute;
+  left: 0; top: 0;
+  height: 100%;
+  width: var(--fet);
+  background: var(--verd);
+  transition: width 1.4s var(--suau) .4s;
+}
+.temporada__hui {
+  position: absolute;
+  top: 50%;
+  left: var(--fet);
+  width: 9px; height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  background: var(--roig);
+  animation: batec 2s infinite;
+  transition: left 1.4s var(--suau) .4s;
+}
+.temporada__hui::after {             /* etiqueta «Hui · 4 des» en passar el ratolí */
+  content: attr(data-text);
+  position: absolute;
+  top: calc(100% + 9px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: .15rem .45rem;
+  border: 1px solid var(--linia);
+  background: var(--paper);
+  color: var(--tinta);
+  font-size: .68rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s;
+}
+@media (hover: hover) {
+  .temporada:hover .temporada__hui::after { opacity: 1; }
+}
+
+.portada__titol {
+  position: absolute;
+  inset: 0;
+  font: 600 clamp(4rem, 15.5vw, 16rem)/.84 var(--display);
+  letter-spacing: -.04em;
+  pointer-events: none;
+}
+.portada__linia { position: absolute; white-space: nowrap; }
+.portada__linia--1 { left: var(--marge); top: 19vh; }
+.portada__linia--2 { right: var(--marge); bottom: 7vh; color: var(--roig); }
+
+/* la foto: el JS li canvia el clip-path amb el scroll */
+.portada__finestra {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(20vh 35.5vw 10vh 35.5vw round 14vw 14vw 0 0);
+  will-change: clip-path;
+}
+.portada__finestra img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.18);
+}
+.portada__finestra::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(18,20,19,.35) 0%, rgba(18,20,19,0) 30%, rgba(18,20,19,.25) 55%, rgba(18,20,19,.85) 100%);
+}
+.portada__titol--clar { z-index: 2; color: var(--paper); }
+
+/* adorns retallats: una bola penjada d'un fil i una pinya */
+.adorn { position: absolute; z-index: 3; pointer-events: none; }
+.adorn--bola {
+  top: 0;
+  right: 24vw;
+  width: clamp(54px, 6.5vw, 104px);
+  padding-top: 24vh;                 /* el fil */
+  transform-origin: 50% 0;
+  animation: gronxa 3.6s ease-in-out infinite alternate;
+}
+.adorn--bola::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: calc(24vh + 8px);
+  background: rgba(18, 20, 19, .5);
+}
+.adorn--bola img { position: relative; filter: drop-shadow(0 14px 16px rgba(18, 20, 19, .28)); }
+.adorn--pinya {
+  left: 8vw;
+  bottom: 9vh;
+  width: clamp(64px, 8vw, 128px);
+  rotate: -14deg;
+  filter: drop-shadow(0 16px 18px rgba(18, 20, 19, .25));
+}
+@keyframes gronxa { from { rotate: -4deg; } to { rotate: 4deg; } }
+
+/* el que apareix quan la finestra ja és oberta */
+.portada__sobre {
+  position: absolute;
+  left: var(--marge);
+  right: var(--marge);
+  bottom: 5vh;
+  z-index: 4;
+  color: var(--paper);
+  opacity: 0;
+}
+.portada__peu {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .45rem .8rem;
+  margin-bottom: 1rem;
+  background: rgba(18, 20, 19, .82);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.portada__peu::before {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--roig);
+}
+.portada__lema {
+  font: 500 clamp(1.9rem, 4vw, 3.6rem)/1 var(--display);
+  letter-spacing: -.02em;
+  max-width: 16ch;
+  margin-bottom: 1.6rem;
+}
+
+.jocs {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgba(243, 238, 228, .35);
+}
+.joc {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1rem 0 0;
+  text-decoration: none;
+}
+.joc img {
+  width: 60px; height: 60px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .45));
+  transition: transform .45s var(--suau);
+}
+.joc:hover img { transform: translateY(-6px) rotate(-8deg); }
+.joc span { font: 500 1.25rem/1.1 var(--display); }
+.joc b {
+  display: block;
+  margin-bottom: .25rem;
+  font: 600 .72rem var(--text);
+  letter-spacing: .1em;
+  color: var(--roig);
+}
+
+.portada__pista {
+  position: absolute;
+  left: 50%;
+  bottom: 2.2vh;
+  transform: translateX(-50%);
+  font-size: .8rem;
+  font-weight: 500;
+  color: var(--gris);
+  white-space: nowrap;
+}
+.portada__pista span { display: inline-block; animation: bota 1.8s ease-in-out infinite; }
+@keyframes bota { 50% { transform: translateY(4px); } }
+
+
+/* =========================================================
+   PANTALLES MÉS XICOTETES
+   ========================================================= */
 @media (max-width: 899px) {
+  .barra { grid-template-columns: auto 1fr; height: 56px; }
+  .barra__nav { display: none; }
+  .compte__boto { padding: .4rem .65rem; font-size: .76rem; }
+  .compte__qui { display: none; }
+  .compte__panell { position: fixed; top: 64px; right: 1rem; left: 1rem; width: auto; }
+
   .cap-seccio { grid-template-columns: 1fr; row-gap: 1rem; }
+
+  .temporada { top: 70px; }
+  .portada__titol { font-size: 18vw; }
+  .portada__linia--1 { top: 15vh; }
+  .portada__linia--2 { bottom: 9vh; }
+  /* en el mòbil la bola penja de la barra, per no creuar el compte enrere */
+  .adorn--bola { top: 56px; right: 7vw; padding-top: 8vh; }
+  .adorn--bola::before { height: calc(8vh + 8px); }
+  .adorn--pinya { display: none; }
+  .jocs { grid-template-columns: 1fr; }
+  .joc { padding-top: .7rem; }
+  .joc img { width: 44px; height: 44px; }
+  .joc span { font-size: 1.1rem; }
+}
+
+/* pantalles baixes (portàtils amb poca alçada) */
+@media (min-width: 900px) and (max-height: 760px) {
+  .portada__lema { font-size: clamp(1.6rem, 3vw, 2.6rem); margin-bottom: 1rem; }
+  .joc img { width: 48px; height: 48px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .portada { height: 100vh; }
   .revela { opacity: 1; transform: none; }
 }
