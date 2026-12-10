@@ -1,0 +1,185 @@
+.advent {
+  padding: 7rem var(--marge);
+}
+
+.advent__info {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.advent__estat {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1.2rem;
+  font-size: .9rem;
+  color: var(--gris);
+}
+
+.advent__estat b {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--roig);
+}
+
+/* les separacions d'1 px formen la retícula deixant vore el fons */
+.graella {
+  list-style: none;
+  max-width: var(--ample);
+  margin: 0 auto;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--linia);
+  border: 1px solid var(--linia);
+}
+
+.finestra {
+  position: relative;
+  aspect-ratio: 1 / 1.12;
+  perspective: 900px;
+}
+
+.finestra.obrint { z-index: 2; }
+
+.finestra__boto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.finestra__dins {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: .7rem .8rem;
+  background: var(--paper-2);
+}
+
+.to-pi .finestra__dins { background: var(--pi); color: var(--paper); }
+.to-roig .finestra__dins { background: var(--roig-fosc); color: var(--paper); }
+.to-or .finestra__dins { background: var(--or); }
+
+.finestra__dins img {
+  position: absolute;
+  left: 14%;
+  top: 10%;
+  width: 72%;
+  height: 64%;
+  object-fit: contain;
+  filter: drop-shadow(var(--ombra));
+  transform: scale(.8);
+  transition: transform .7s var(--suau) .3s;
+}
+
+.finestra.oberta .finestra__dins img { transform: none; }
+
+.finestra__nom {
+  position: relative;
+  font-family: var(--display);
+  font-size: .85rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.finestra__porta {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: .7rem .8rem;
+  background: var(--paper);
+  transform-origin: left center;
+  backface-visibility: hidden;
+  transition: transform .8s var(--suau), box-shadow .8s;
+}
+
+.finestra__num {
+  font-family: var(--display);
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+
+.finestra__mes { color: var(--gris); }
+
+.finestra__boto:hover .finestra__porta {
+  transform: rotateY(-16deg);
+  box-shadow: 8px 0 18px rgba(18, 20, 19, .14);
+}
+
+.finestra.oberta .finestra__porta {
+  transform: rotateY(-105deg);
+}
+
+.finestra.bloquejada .finestra__boto { cursor: default; }
+.finestra.bloquejada .finestra__boto:hover .finestra__porta { transform: none; box-shadow: none; }
+.finestra.bloquejada .finestra__num { color: rgba(18, 20, 19, .3); }
+
+.finestra.tremola .finestra__porta { animation: tremola .45s; }
+@keyframes tremola {
+  20%, 60% { translate: -5px 0; }
+  40%, 80% { translate: 5px 0; }
+}
+
+.finestra.hui .finestra__num { color: var(--roig); }
+.finestra.hui .finestra__porta::after {
+  content: "";
+  position: absolute;
+  top: .9rem;
+  right: .9rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--roig);
+}
+.finestra.hui .finestra__mes::after { content: " · hui"; color: var(--roig); }
+
+.to-pi .finestra__porta { background: var(--pi); color: var(--paper); }
+.to-roig .finestra__porta { background: var(--roig); color: var(--paper); }
+.to-or .finestra__porta { background: var(--or); }
+.to-pi .finestra__mes,
+.to-roig .finestra__mes { color: var(--gris-clar); }
+.to-pi.bloquejada .finestra__num,
+.to-roig.bloquejada .finestra__num { color: rgba(243, 238, 228, .4); }
+
+.to-pi.hui .finestra__num,
+.to-roig.hui .finestra__num,
+.to-pi.hui .finestra__mes::after,
+.to-roig.hui .finestra__mes::after { color: var(--or); }
+.to-roig.hui .finestra__porta::after { background: var(--or); }
+
+/* en carregar, les finestres ja obertes no repetixen la transició */
+.graella.quiet * { transition: none !important; }
+
+@media (max-width: 1099px) {
+  .graella { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+@media (max-width: 899px) {
+  .advent { padding: 5.5rem var(--marge); }
+  .finestra__num { font-size: 2rem; }
+}
+
+@media (max-width: 600px) {
+  .graella { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .finestra__dins { padding: .5rem; }
+  .finestra__nom { font-size: .72rem; }
+  .finestra__porta { padding: .55rem .6rem; }
+  .finestra__num { font-size: 1.75rem; }
+}
+
+@media (max-width: 340px) {
+  .graella { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
