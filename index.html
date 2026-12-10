@@ -11,6 +11,7 @@
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&f[]=switzer@400,500,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/barra.css">
+  <link rel="stylesheet" href="css/portada.css">
 </head>
 <body>
 
@@ -38,11 +39,53 @@
   </header>
 
   <main>
+
+    <section class="portada" id="inici">
+      <div class="portada__fixa">
+        <p class="temporada" id="temporada">
+          <span class="temporada__mes"><b>Des</b> <span id="anyInici">2026</span></span>
+          <span class="temporada__linia" aria-hidden="true"><span class="temporada__hui"></span></span>
+          <span class="temporada__mes"><b>Gen</b> <span id="anyFi">2027</span></span>
+        </p>
+
+        <h1 class="portada__titol">
+          <span class="portada__linia portada__linia--1">Nadal</span>
+          <span class="portada__linia portada__linia--2">a València</span>
+        </h1>
+
+        <div class="portada__finestra" id="finestra">
+          <img src="img/hero-arbre.jpg" alt="L’arbre de Nadal de la plaça de l’Ajuntament de València, il·luminat de nit">
+          <!-- còpia clara per a mostrar el títol només dins de la finestra -->
+          <p class="portada__titol portada__titol--clar" aria-hidden="true">
+            <span class="portada__linia portada__linia--1">Nadal</span>
+            <span class="portada__linia portada__linia--2">a València</span>
+          </p>
+        </div>
+
+        <span class="adorn adorn--bola" id="adornBola" aria-hidden="true"><img src="img/retalls/bola.webp" alt=""></span>
+        <img class="adorn adorn--pinya" id="adornPinya" src="img/retalls/pinya.webp" alt="" aria-hidden="true">
+
+        <div class="portada__sobre" id="portadaSobre">
+          <p class="portada__peu etiqueta">Plaça de l’Ajuntament · nit de desembre</p>
+          <p class="portada__lema">Tres jocs per a esperar el Nadal.</p>
+          <ol class="jocs">
+            <li><a class="joc" href="#calendari"><img src="img/retalls/pastissets.webp" alt=""><span><b class="etiqueta">01</b>Calendari d’Advent</span></a></li>
+            <li><a class="joc" href="#arbre"><img src="img/retalls/campaneta.webp" alt=""><span><b class="etiqueta">02</b>Decora l’avet</span></a></li>
+            <li><a class="joc" href="#desitjos"><img src="img/retalls/espelma.webp" alt=""><span><b class="etiqueta">03</b>Un desig al cel</span></a></li>
+          </ol>
+        </div>
+
+        <p class="portada__pista" id="portadaPista">Baixa per a obrir la finestra <span aria-hidden="true">↓</span></p>
+      </div>
+    </section>
+
   </main>
 
   <p class="avis" id="avis" role="status" aria-live="polite"></p>
 
   <script src="js/utils.js" defer></script>
   <script src="js/compte.js" defer></script>
+  <script src="js/portada.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>

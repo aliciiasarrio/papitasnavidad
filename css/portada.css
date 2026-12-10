@@ -1,0 +1,229 @@
+.portada { position: relative; height: 260vh; }
+
+.portada__fixa {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.temporada {
+  --fet: 0%;
+  position: absolute;
+  top: 84px;
+  left: var(--marge);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: .85rem;
+  padding: .5rem 1rem;
+  border: 1px solid var(--linia);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .4);
+  font-size: .8rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--gris);
+}
+.temporada__mes b {
+  margin-right: .15rem;
+  font-family: var(--display);
+  font-size: .95rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--tinta);
+}
+.temporada__linia {
+  position: relative;
+  width: 6.5rem;
+  height: 2px;
+  background: var(--linia);
+}
+.temporada__linia::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: var(--fet);
+  background: var(--verd);
+  transition: width 1.4s var(--suau) .4s;
+}
+.temporada__hui {
+  position: absolute;
+  top: 50%;
+  left: var(--fet);
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  background: var(--roig);
+  transition: left 1.4s var(--suau) .4s;
+}
+
+.portada__titol {
+  position: absolute;
+  inset: 0;
+  font-family: var(--display);
+  font-size: clamp(4rem, 15.5vw, 15rem);
+  font-weight: 600;
+  line-height: .84;
+  letter-spacing: -.04em;
+  pointer-events: none;
+}
+.portada__linia { position: absolute; white-space: nowrap; }
+.portada__linia--1 { left: var(--marge); top: 19vh; }
+.portada__linia--2 { right: var(--marge); bottom: 7vh; color: var(--roig); }
+
+/* la foto s'obri canviant el clip-path amb el scroll */
+.portada__finestra {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(20vh 35.5vw 10vh 35.5vw round 14vw 14vw 0 0);
+  will-change: clip-path;
+}
+.portada__finestra img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.18);
+}
+.portada__finestra::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(18,20,19,.35) 0%, rgba(18,20,19,0) 30%, rgba(18,20,19,.25) 55%, rgba(18,20,19,.85) 100%);
+}
+.portada__titol--clar { z-index: 2; color: var(--paper); }
+
+.adorn { position: absolute; z-index: 3; pointer-events: none; }
+.adorn--bola {
+  top: 0;
+  right: 24vw;
+  width: 96px;
+  padding-top: 24vh;
+  transform-origin: 50% 0;
+  animation: gronxa 3.6s ease-in-out infinite alternate;
+}
+.adorn--bola::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: calc(24vh + 8px);
+  background: rgba(18, 20, 19, .5);
+}
+.adorn--bola img { position: relative; filter: drop-shadow(var(--ombra)); }
+.adorn--pinya {
+  left: 8vw;
+  bottom: 9vh;
+  width: 112px;
+  rotate: -14deg;
+  filter: drop-shadow(var(--ombra));
+}
+@keyframes gronxa { from { rotate: -4deg; } to { rotate: 4deg; } }
+
+.portada__sobre {
+  position: absolute;
+  left: var(--marge);
+  right: var(--marge);
+  bottom: 5vh;
+  z-index: 4;
+  color: var(--paper);
+  opacity: 0;
+}
+.portada__peu {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .45rem .8rem;
+  margin-bottom: 1rem;
+  background: rgba(18, 20, 19, .82);
+}
+.portada__peu::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--roig);
+}
+.portada__lema {
+  font-family: var(--display);
+  font-size: 3.4rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.02em;
+  max-width: 16ch;
+  margin-bottom: 1.6rem;
+}
+
+.jocs {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgba(243, 238, 228, .35);
+}
+.joc {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1rem 0 0;
+  text-decoration: none;
+}
+.joc img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  filter: drop-shadow(var(--ombra));
+}
+.joc span { font-family: var(--display); font-size: 1.25rem; font-weight: 500; line-height: 1.1; }
+.joc b {
+  display: block;
+  margin-bottom: .25rem;
+  color: var(--roig);
+}
+
+.portada__pista {
+  position: absolute;
+  left: 50%;
+  bottom: 2.2vh;
+  transform: translateX(-50%);
+  font-size: .8rem;
+  font-weight: 500;
+  color: var(--gris);
+  white-space: nowrap;
+}
+.portada__pista span { display: inline-block; animation: bota 1.8s ease-in-out infinite; }
+@keyframes bota { 50% { transform: translateY(4px); } }
+
+@media (max-width: 899px) {
+  .temporada { top: 70px; }
+  .temporada__linia { width: 4rem; }
+  .portada__titol { font-size: 18vw; }
+  .portada__linia--1 { top: 15vh; }
+  .portada__linia--2 { bottom: 9vh; }
+  /* en el mòbil la bola penja de la barra per no creuar el compte enrere */
+  .adorn--bola { top: 56px; right: 7vw; width: 64px; padding-top: 8vh; }
+  .adorn--bola::before { height: calc(8vh + 8px); }
+  .adorn--pinya { display: none; }
+  .portada__lema { font-size: 2rem; }
+  .jocs { grid-template-columns: 1fr; }
+  .joc { padding-top: .7rem; }
+  .joc img { width: 44px; height: 44px; }
+  .joc span { font-size: 1.1rem; }
+}
+
+@media (min-width: 900px) and (max-height: 760px) {
+  .portada__lema { font-size: 2.5rem; margin-bottom: 1rem; }
+  .joc img { width: 48px; height: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portada { height: 100vh; }
+}
