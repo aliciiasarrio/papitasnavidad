@@ -12,11 +12,13 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/barra.css">
   <link rel="stylesheet" href="css/portada.css">
+  <link rel="stylesheet" href="css/arbre.css">
 </head>
 <body>
 
   <div class="progres" id="progres" aria-hidden="true"></div>
 
+  <!-- ===== BARRA SUPERIOR ===== -->
   <header class="barra" id="barra" data-tema="clar">
     <a class="barra__marca" href="#inici">Nadal <span>·</span> València</a>
     <nav class="barra__nav" aria-label="Seccions">
@@ -24,6 +26,7 @@
       <a href="#arbre">L’arbre</a>
       <a href="#desitjos">Desitjos</a>
     </nav>
+    <!-- compte enrere: botó que obri un panell amb les tres dates -->
     <div class="compte" id="compte">
       <button class="compte__boto" id="compteBoto" type="button" aria-expanded="false" aria-controls="comptePanell">
         <span class="compte__punt" aria-hidden="true"></span>
@@ -40,6 +43,7 @@
 
   <main>
 
+    <!-- ===== PORTADA: la finestra en forma d’arc ===== -->
     <section class="portada" id="inici">
       <div class="portada__fixa">
         <p class="temporada" id="temporada">
@@ -55,13 +59,14 @@
 
         <div class="portada__finestra" id="finestra">
           <img src="img/hero-arbre.jpg" alt="L’arbre de Nadal de la plaça de l’Ajuntament de València, il·luminat de nit">
-          <!-- còpia clara per a mostrar el títol només dins de la finestra -->
+          <!-- còpia clara del títol: només es veu dins de la finestra -->
           <p class="portada__titol portada__titol--clar" aria-hidden="true">
             <span class="portada__linia portada__linia--1">Nadal</span>
             <span class="portada__linia portada__linia--2">a València</span>
           </p>
         </div>
 
+        <!-- dos adorns retallats que acompanyen el títol -->
         <span class="adorn adorn--bola" id="adornBola" aria-hidden="true"><img src="img/retalls/bola.webp" alt=""></span>
         <img class="adorn adorn--pinya" id="adornPinya" src="img/retalls/pinya.webp" alt="" aria-hidden="true">
 
@@ -79,13 +84,53 @@
       </div>
     </section>
 
+
+    <section class="arbre" id="arbre">
+      <div class="arbre__cap revela">
+        <p class="kicker etiqueta">Joc 02 · L’arbre</p>
+        <h2 class="titol-seccio">Decora<br>l’avet</h2>
+        <p class="cap-seccio__intro">Tria un adorn i toca les branques per a penjar-lo. Quan acabes, encén els llums.</p>
+      </div>
+
+      <fieldset class="safata">
+          <legend class="etiqueta">Adorn</legend>
+          <label class="safata__adorn"><input type="radio" name="adorn" value="bola" checked><img src="img/retalls/bola.webp" alt=""><span>Bola</span></label>
+          <label class="safata__adorn"><input type="radio" name="adorn" value="bola-rosa"><img src="img/retalls/bola-rosa.webp" alt=""><span>Bola rosa</span></label>
+          <label class="safata__adorn"><input type="radio" name="adorn" value="campaneta"><img src="img/retalls/campaneta.webp" alt=""><span>Campana</span></label>
+          <label class="safata__adorn"><input type="radio" name="adorn" value="angel"><img src="img/retalls/angel.webp" alt=""><span>Àngel</span></label>
+          <label class="safata__adorn"><input type="radio" name="adorn" value="ninot"><img src="img/retalls/ninot.webp" alt=""><span>Ninot</span></label>
+          <label class="safata__adorn"><input type="radio" name="adorn" value="taronja"><img src="img/retalls/taronja.webp" alt=""><span>Taronja</span></label>
+      </fieldset>
+
+      <div class="arbre__accions">
+        <div class="arbre__botons">
+          <button class="boto boto--roig" id="botoLlums" type="button" aria-pressed="false">Encén els llums</button>
+          <button class="boto" id="botoEstrella" type="button" aria-pressed="false">Posa l’estrella</button>
+          <button class="enllac" id="botoBuida" type="button">Buida l’arbre</button>
+        </div>
+        <p class="arbre__compte"><b id="adornsCompte">0</b> <span id="adornsText">adorns penjats</span></p>
+      </div>
+
+      <div class="arbre__escena">
+        <div class="avet" id="avet" tabindex="0" role="button" aria-label="Avet: toca’l, o prem Intro, per a penjar-hi l’adorn triat">
+          <img class="avet__foto" src="img/avet.webp" alt="">
+          <div class="avet__llums" id="llums" aria-hidden="true"></div>
+          <div class="avet__adorns" id="adorns"></div>
+          <img class="avet__estrella" id="estrellaDalt" src="img/retalls/estrella.webp" alt="">
+        </div>
+      </div>
+    </section>
+
+
   </main>
 
+  <!-- avís curt -->
   <p class="avis" id="avis" role="status" aria-live="polite"></p>
 
   <script src="js/utils.js" defer></script>
   <script src="js/compte.js" defer></script>
   <script src="js/portada.js" defer></script>
+  <script src="js/avet.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>
