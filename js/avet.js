@@ -1,0 +1,131 @@
+const seccioArbre = document.getElementById('arbre');
+const avet = document.getElementById('avet');
+const capaAdorns = document.getElementById('adorns');
+const capaLlums = document.getElementById('llums');
+const estrellaDalt = document.getElementById('estrellaDalt');
+const botoLlums = document.getElementById('botoLlums');
+const botoEstrella = document.getElementById('botoEstrella');
+const MAX_ADORNS = 40;
+
+// posicions en % de la foto perquè escalen en qualsevol pantalla
+const PUNTA = { x: 55, y: 5 };
+const BASE = { y: 80, esquerra: 13, dreta: 84 };
+
+function dinsAvet(x, y) {
+  if (y < PUNTA.y || y > BASE.y) return false;
+  const t = (y - PUNTA.y) / (BASE.y - PUNTA.y);
+  return x >= lerp(PUNTA.x, BASE.esquerra, t) && x <= lerp(PUNTA.x, BASE.dreta, t);
+}
+
+function puntAtzar() {
+  let x;
+  let y;
+  do {
+    x = atzar(10, 90);
+    y = atzar(9, 78);
+  } while (!dinsAvet(x, y));
+  return { x, y };
+}
+
+let estatAvet = memoria.llig('nadal-avet', { adorns: [], llums: false, estrella: false });
+
+function guardaAvet() {
+  memoria.guarda('nadal-avet', estatAvet);
+}
+
+function actualitzaBoto(boto, actiu, textSi, textNo) {
+  boto.setAttribute('aria-pressed', String(actiu));
+  boto.textContent = actiu ? textSi : textNo;
+}
+
+function penja(adorn) {
+  const penjat = document.createElement('span');
+  penjat.className = 'penjat';
+  penjat.dataset.tipus = adorn.tipus;
+  penjat.style.left = `${adorn.x}%`;
+  penjat.style.top = `${adorn.y}%`;
+  penjat.style.animationDelay = `0s, ${atzar(-3, 0).toFixed(2)}s`;
+  penjat.innerHTML = `<img src="img/retalls/${adorn.tipus}.webp" alt="">`;
+  capaAdorns.appendChild(penjat);
+}
+
+function comptaAdorns() {
+  const n = estatAvet.adorns.length;
+  document.getElementById('adornsCompte').textContent = n;
+  document.getElementById('adornsText').textContent = n === 1 ? 'adorn penjat' : 'adorns penjats';
+}
+
+function afegeixAdorn(x, y) {
+  const tipus = document.querySelector('input[name="adorn"]:checked').value;
+  const adorn = { tipus, x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 };
+  estatAvet.adorns.push(adorn);
+  if (estatAvet.adorns.length > MAX_ADORNS) {
+    estatAvet.adorns.shift();
+    capaAdorns.firstElementChild.remove();
+  }
+  penja(adorn);
+  comptaAdorns();
+  guardaAvet();
+}
+
+avet.addEventListener('click', (e) => {
+  const caixa = avet.getBoundingClientRect();
+  const x = ((e.clientX - caixa.left) / caixa.width) * 100;
+  const y = ((e.clientY - caixa.top) / caixa.height) * 100;
+  if (dinsAvet(x, y)) afegeixAdorn(x, y);
+});
+
+avet.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  e.preventDefault();
+  const punt = puntAtzar();
+  afegeixAdorn(punt.x, punt.y);
+});
+
+const punts = Array.from({ length: 60 }, puntAtzar).sort((a, b) => a.y - b.y);
+punts.forEach((punt, i) => {
+  const llum = document.createElement('span');
+  llum.className = 'llum';
+  llum.style.left = `${punt.x}%`;
+  llum.style.top = `${punt.y}%`;
+  llum.style.setProperty('--retard', `${(i * 0.025).toFixed(3)}s`);
+  llum.style.animationDelay = `${atzar(-1.6, 0).toFixed(2)}s`;
+  capaLlums.appendChild(llum);
+});
+
+function posaLlums(encesos) {
+  estatAvet.llums = encesos;
+  seccioArbre.classList.toggle('llums', encesos);
+  seccioArbre.classList.toggle('fosc', encesos);
+  actualitzaBoto(botoLlums, encesos, 'Apaga els llums', 'Encén els llums');
+}
+
+function posaEstrella(posada) {
+  estatAvet.estrella = posada;
+  estrellaDalt.classList.toggle('posada', posada);
+  actualitzaBoto(botoEstrella, posada, 'Lleva l’estrella', 'Posa l’estrella');
+}
+
+botoLlums.addEventListener('click', () => {
+  posaLlums(!estatAvet.llums);
+  guardaAvet();
+  demana();
+});
+
+botoEstrella.addEventListener('click', () => {
+  posaEstrella(!estatAvet.estrella);
+  guardaAvet();
+});
+
+document.getElementById('botoBuida').addEventListener('click', () => {
+  estatAvet.adorns = [];
+  capaAdorns.innerHTML = '';
+  comptaAdorns();
+  guardaAvet();
+});
+
+// recuperem com estava l'avet l'última volta
+estatAvet.adorns.forEach(penja);
+posaLlums(estatAvet.llums);
+posaEstrella(estatAvet.estrella);
+comptaAdorns();
