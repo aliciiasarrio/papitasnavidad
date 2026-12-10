@@ -1,3 +1,5 @@
+const URL_RECEPTES = 'https://www.apuntmedia.es/programes/la-cuina-de-morera/receptes/';
+
 const FINESTRES_ADVENT = [
   { foto: 'taronja', titol: 'Taronja', text: 'Al desembre la taronja valenciana està en plena collita: de l’horta al mercat i a la taula.' },
   { foto: 'bola', titol: 'Bola de vidre', text: 'Les boles de vidre bufat per a l’arbre van nàixer a Lauscha, un poble d’Alemanya, al segle XIX.' },
@@ -30,9 +32,10 @@ const ORDRE_GRAELLA = [7, 15, 3, 20, 11, 1, 18, 9, 22, 5, 13, 24, 2, 17, 10, 6, 
 const TONS_PORTA = ['to-clar', 'to-pi', 'to-roig'];
 const rutaImatgeAdvent = (nom) => (nom === 'avet' ? 'img/avet.webp' : `img/retalls/${nom}.webp`);
 
-// al desembre només s'obrin finestres fins al dia actual; la resta de l'any estan totes disponibles
+// al desembre només s'obrin finestres fins al dia actual; ?dia=N permet simular un altre dia
+const diaProva = Number(new URLSearchParams(location.search).get('dia'));
 const araAdvent = new Date();
-const diaDeHui = araAdvent.getMonth() === 11 ? araAdvent.getDate() : 0;
+const diaDeHui = diaProva >= 1 && diaProva <= 24 ? diaProva : (araAdvent.getMonth() === 11 ? araAdvent.getDate() : 0);
 const maximObrible = diaDeHui > 0 ? diaDeHui : 24;
 
 const graellaAdvent = document.getElementById('graella');
@@ -98,17 +101,43 @@ graellaAdvent.addEventListener('click', (e) => {
     return;
   }
 
-  if (!diesOberts.includes(dia)) {
+  const jaOberta = diesOberts.includes(dia);
+  if (!jaOberta) {
     diesOberts.push(dia);
     guardaAdvent();
     casella.classList.add('obrint');
     setTimeout(() => casella.classList.remove('obrint'), 900);
   }
   actualitzaCalendari();
+
+  // deixem que la porta s'òbriga abans de mostrar el detall
+  setTimeout(() => obriDetall(dia, casella), jaOberta || reduirMoviment ? 0 : 750);
 });
 
 document.getElementById('adventTanca').addEventListener('click', () => {
   diesOberts = [];
   guardaAdvent();
   actualitzaCalendari();
+});
+
+const modalSorpresa = document.getElementById('sorpresa');
+const enllacRecepta = document.getElementById('sorpresaRecepta');
+
+function obriDetall(dia, casella) {
+  const fitxa = FINESTRES_ADVENT[dia - 1];
+  const to = [...casella.classList].find((c) => c.startsWith('to-')) || 'to-clar';
+
+  document.getElementById('sorpresaFoto').className = `sorpresa__foto ${to}`;
+  document.getElementById('sorpresaImg').src = rutaImatgeAdvent(fitxa.foto);
+  document.getElementById('sorpresaDia').textContent = `${dia} de desembre`;
+  document.getElementById('sorpresaTitol').textContent = fitxa.titol;
+  document.getElementById('sorpresaFrase').textContent = fitxa.text;
+
+  enllacRecepta.hidden = !fitxa.recepta;
+  if (fitxa.recepta) enllacRecepta.href = URL_RECEPTES + fitxa.recepta;
+  modalSorpresa.showModal();
+}
+
+modalSorpresa.addEventListener('click', (e) => {
+  if (e.target === modalSorpresa) modalSorpresa.close();
 });
