@@ -1,0 +1,49 @@
+.peu {
+  position: relative;
+  padding: 4rem var(--marge) 3rem;
+}
+
+.peu__marca {
+  font-family: var(--display);
+  font-size: 4rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.03em;
+}
+.peu__marca span { color: var(--or); }
+
+.peu__nota {
+  margin-top: 1rem;
+  font-size: .9rem;
+  color: var(--gris-clar);
+}
+
+.peu__credits {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--linia-clara);
+  font-size: .85rem;
+  color: var(--gris-clar);
+}
+.peu__credits summary {
+  font-weight: 600;
+  color: var(--paper);
+  cursor: pointer;
+}
+.peu__credits p { margin-top: 1rem; }
+.peu__credits ul {
+  margin-top: .8rem;
+  padding-left: 1.1rem;
+  columns: 2;
+  column-gap: 3rem;
+}
+.peu__credits li {
+  margin-bottom: .35rem;
+  break-inside: avoid;
+}
+.peu__credits a { color: var(--paper); }
+
+@media (max-width: 899px) {
+  .peu__marca { font-size: 2.5rem; }
+  .peu__credits ul { columns: 1; }
+}

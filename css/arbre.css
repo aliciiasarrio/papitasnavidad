@@ -60,6 +60,28 @@
 }
 .safata__adorn input:focus-visible + img { outline: 2px solid var(--roig); outline-offset: 3px; }
 
+.safata__nom {
+  flex: 0 0 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .9rem;
+  margin-top: .3rem;
+}
+.safata__nom[hidden] { display: none; }
+.safata__nom label { font-size: .8rem; font-weight: 500; }
+.safata__nom input {
+  width: 11rem;
+  padding: .55rem .8rem;
+  border: 1px solid var(--linia);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .5);
+  color: inherit;
+}
+.safata__nom input:focus-visible { outline: 2px solid var(--roig); outline-offset: 2px; }
+.fosc .safata__nom input { border-color: var(--linia-clara); background: rgba(255, 255, 255, .07); }
+.fosc .safata__nom input::placeholder { color: rgba(243, 238, 228, .45); }
+
 .arbre__botons { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.1rem; }
 .arbre__compte { margin-top: 1.5rem; font-size: .9rem; color: var(--gris); }
 .fosc .arbre__compte { color: var(--gris-clar); }
@@ -107,6 +129,20 @@
 .penjat[data-tipus="angel"],
 .penjat[data-tipus="ninot"] { width: 10%; }
 .penjat[data-tipus="taronja"] { width: 11%; }
+.penjat[data-tipus="penjoll"] { width: 16%; container-type: inline-size; }
+.penjat__nom {
+  position: absolute;
+  left: 50%;
+  top: 64%;
+  translate: -50% -50%;
+  font-family: var(--display);
+  font-size: calc(140cqw / max(var(--lletres), 5));
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  color: #fff4e2;
+  text-shadow: 0 1px 2px rgba(70, 0, 30, .7);
+}
 @keyframes penja { from { opacity: 0; translate: 0 -24px; } }
 
 .llum {

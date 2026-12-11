@@ -1,0 +1,71 @@
+.trineu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  width: 280px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.trineu img {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(var(--ombra));
+  transition: scale .2s;
+}
+
+.trineu:hover img { scale: 1.06; }
+
+/* la imatge mira a l'esquerra: quan vola cap a la dreta, la girem */
+.trineu.dreta img { transform: scaleX(-1); }
+
+.trineu.tocat img { animation: bot .35s; }
+@keyframes bot {
+  50% { translate: 0 -10px; rotate: -4deg; }
+}
+
+.regals {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.regal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 54px;
+  filter: drop-shadow(var(--ombra));
+  transition: opacity .6s;
+}
+
+.regals__compte {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 96;
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .35rem .8rem .35rem .4rem;
+  background: var(--paper);
+  color: var(--tinta);
+  border: 1px solid var(--linia);
+  border-radius: 999px;
+  font-size: .85rem;
+}
+
+.regals__compte[hidden] { display: none; }
+.regals__compte img { width: 26px; }
+.regals__compte b { font-family: var(--display); font-size: 1.05rem; }
+.regals__compte.puja { animation: bot .35s; }
+
+@media (max-width: 899px) {
+  .trineu { width: 200px; }
+  .regal { width: 42px; }
+}
