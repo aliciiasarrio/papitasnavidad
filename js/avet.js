@@ -9,27 +9,47 @@ const campNom = document.getElementById('campNom');
 const nomPenjoll = document.getElementById('nomPenjoll');
 const MAX_ADORNS = 40;
 
-// posicions en % de la foto perquè escalen en qualsevol pantalla
-const PUNTA = { x: 55, y: 5 };
-const BASE = { y: 80, esquerra: 13, dreta: 84 };
+// Contorn de la silueta de l'avet en % de la foto: [y, esquerra, dreta]
+const PERFIL_AVET = [
+  [5, 49, 52],
+  [10, 45, 55],
+  [18, 41, 59],
+  [26, 34, 64],
+  [34, 32, 67],
+  [42, 27, 71],
+  [50, 22, 79],
+  [54, 16, 87],
+  [62, 13, 84],
+  [66, 6, 87],
+  [70, 7, 93],
+  [82, 7, 94],
+  [88, 18, 93],
+];
 
 function dinsAvet(x, y) {
-  if (y < PUNTA.y || y > BASE.y) return false;
-  const t = (y - PUNTA.y) / (BASE.y - PUNTA.y);
-  return x >= lerp(PUNTA.x, BASE.esquerra, t) && x <= lerp(PUNTA.x, BASE.dreta, t);
+  const tramIndex = PERFIL_AVET.findIndex((fila) => fila[0] >= y);
+  if (tramIndex < 1) return false;
+  const [y0, esquerra0, dreta0] = PERFIL_AVET[tramIndex - 1];
+  const [y1, esquerra1, dreta1] = PERFIL_AVET[tramIndex];
+  const fraccio = (y - y0) / (y1 - y0);
+  return x >= lerp(esquerra0, esquerra1, fraccio) && x <= lerp(dreta0, dreta1, fraccio);
 }
 
 function puntAtzar() {
   let x;
   let y;
   do {
-    x = atzar(10, 90);
-    y = atzar(9, 78);
+    x = atzar(6, 94);
+    y = atzar(6, 88);
   } while (!dinsAvet(x, y));
   return { x, y };
 }
 
 let estatAvet = memoria.llig('nadal-avet', { adorns: [], llums: false, estrella: false });
+const tipusAdornsDisponibles = Array.from(document.querySelectorAll('input[name="adorn"]'), (radio) => radio.value);
+estatAvet.adorns = estatAvet.adorns.filter(
+  (adorn) => tipusAdornsDisponibles.includes(adorn.tipus) && dinsAvet(adorn.x, adorn.y)
+);
 
 function guardaAvet() {
   memoria.guarda('nadal-avet', estatAvet);
