@@ -14,6 +14,8 @@
   <link rel="stylesheet" href="css/portada.css">
   <link rel="stylesheet" href="css/advent.css">
   <link rel="stylesheet" href="css/arbre.css">
+  <link rel="stylesheet" href="css/peu.css">
+  <link rel="stylesheet" href="css/trineu.css">
 </head>
 <body>
 
@@ -130,6 +132,11 @@
           <label class="safata__adorn"><input type="radio" name="adorn" value="angel"><img src="img/retalls/angel.webp" alt=""><span>Àngel</span></label>
           <label class="safata__adorn"><input type="radio" name="adorn" value="ninot"><img src="img/retalls/ninot.webp" alt=""><span>Ninot</span></label>
           <label class="safata__adorn"><input type="radio" name="adorn" value="taronja"><img src="img/retalls/taronja.webp" alt=""><span>Taronja</span></label>
+          <label class="safata__adorn"><input type="radio" name="adorn" value="penjoll"><img src="img/retalls/penjoll.webp" alt=""><span>Amb nom</span></label>
+          <p class="safata__nom" id="campNom" hidden>
+            <label for="nomPenjoll">Nom per al penjoll</label>
+            <input id="nomPenjoll" type="text" maxlength="9" placeholder="El teu nom" autocomplete="off">
+          </p>
       </fieldset>
 
       <div class="arbre__accions">
@@ -154,6 +161,47 @@
 
   </main>
 
+  <footer class="peu fosc">
+    <p class="peu__marca">Nadal <span>·</span> València</p>
+    <p class="peu__nota">Les receptes enllaçades són de La cuina de Morera, d’À Punt.</p>
+    <details class="peu__credits">
+      <summary>Crèdits de les fotos</summary>
+      <p>A totes les fotos s’ha llevat el fons; la de la plaça, només el cel.</p>
+      <ul>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Ayuntamiento_de_Valencia_en_Navidad_(2008).jpg">L’arbre de la plaça de l’Ajuntament</a> · Alberto Ceballos · CC BY-SA 2.0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:524_Pla%C3%A7a_de_la_Mare_de_D%C3%A9u_(Val%C3%A8ncia),_bas%C3%ADlica_dels_Desemparats_i_Catedral.jpg">Plaça de la Mare de Déu</a> · Enric · CC BY-SA 4.0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Beauty_of_Nur-Sultan.jpg">Avet roig (pícea)</a> · Jettwo · CC BY 4.0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Christmas_baubles_-_2022-01-02_-_Andy_Mabbett_-_01.jpg">Bola</a>, <a href="https://commons.wikimedia.org/wiki/File:Christmas_baubles_-_2022-01-02_-_Andy_Mabbett_-_03.jpg">bola rosa</a>, <a href="https://commons.wikimedia.org/wiki/File:Christmas_baubles_-_2022-01-02_-_Andy_Mabbett_-_04.jpg">campana</a>, <a href="https://commons.wikimedia.org/wiki/File:Christmas_baubles_-_2022-01-02_-_Andy_Mabbett_-_18.jpg">àngel</a>, <a href="https://commons.wikimedia.org/wiki/File:Christmas_baubles_-_2022-01-02_-_Andy_Mabbett_-_20.jpg">ninot</a>, <a href="https://commons.wikimedia.org/wiki/File:Christmas_baubles_-_2022-01-02_-_Andy_Mabbett_-_09.jpg">trencanous</a> i <a href="https://commons.wikimedia.org/wiki/File:Christmas_baubles_-_2022-01-02_-_Andy_Mabbett_-_27.jpg">Pare Noel</a> · Andy Mabbett · CC BY-SA 4.0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Christbaumkugel.jpg">Bola amb nom</a> · Esra · ús lliure</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:ZLargeTiedStar.jpg">Estrella de palla</a> · Renata · domini públic</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Pinus_pinea_cone_A.jpg">Pinya de pi pinyoner</a> · Wouter Hagens · CC BY-SA 4.0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Euphorbia_pulcherrima_bloom_in_February.jpg">Flor de Pasqua</a> · Trio3D · CC BY-SA 4.0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:White_candle_(transparent).png">Espelma</a> · William Warby i Perquirius · CC BY 2.0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Peladillas-2009.jpg">Peladilles</a> · Tamorlan · CC BY 3.0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Naranjas_valencianas.jpg">Taronja</a> · César MR · CC BY 2.0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Torr%C3%B3_de_Xixona.jpg">Torró de Xixona</a> · Slastic · domini públic</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Pastissets_de_moniato.JPG">Pastissets</a> i <a href="https://commons.wikimedia.org/wiki/File:Pelotas_de_carne.jpg">pilotes</a> · Juan Emilio Prades Bel · CC BY-SA 4.0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Casca_de_reis.jpg">Casca de Reis</a> · Francesc Fort · CC BY-SA 4.0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Rosc%C3%B3n_de_Reyes_(con_Crema).jpg">Roscó</a> · Tamorlan · CC BY 3.0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Langostinos_a_la_plancha_sobre_un_plato_blanco.jpg">Langostins</a> · JArribasphoto · CC BY-SA 4.0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Cava-celebration.jpg">Cava</a> · Luisfi · CC BY-SA 4.0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:ReyesMagosAlcoy2020.jpg">Els Reis a Alcoi</a> · Misterfan2000 · CC BY-SA 4.0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Enfarinats.JPG">Els Enfarinats d’Ibi</a> · Fotógrafo Ibi · CC BY-SA 4.0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Santa_with_toys_in_a_sleigh,_drawn_by_reindeer,_with_a_church_on_the_right_and_another_in_the_distance_LCCN2015651615.jpg">Pare Noel amb el trineu</a> · Biblioteca del Congrés dels EUA · domini públic</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Gift_(4344132308).jpg">Regal blau</a> · Praveen · CC BY 2.0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Brown_gift_box_with_red_ribbon_and_bow.jpg">Regal de paper</a> · Shixart1985 · CC BY 2.0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Gift_box_I.jpg">Capsa roja</a> · Milad Mosapoor · reconeixement</li>
+        <li><a href="https://www.pexels.com/photo/ripe-green-grapes-growing-in-vineyard-on-sunny-day-4946876/">Raïm</a> · Maria Orlova · llicència de Pexels</li>
+      </ul>
+    </details>
+  </footer>
+
+  <button class="trineu" id="trineu" type="button" aria-label="Pare Noel amb el trineu: toca’l per a fer caure regals" hidden>
+    <img src="img/retalls/trineu.webp" alt="">
+  </button>
+  <div class="regals" id="regals" aria-hidden="true"></div>
+  <p class="regals__compte" id="regalsCompte" hidden><img src="img/retalls/regal-marro.webp" alt=""> <b id="regalsNum">0</b> <span id="regalsText">regals</span></p>
+
   <!-- avís curt -->
   <p class="avis" id="avis" role="status" aria-live="polite"></p>
 
@@ -162,6 +210,7 @@
   <script src="js/portada.js" defer></script>
   <script src="js/advent.js" defer></script>
   <script src="js/avet.js" defer></script>
+  <script src="js/trineu.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>
