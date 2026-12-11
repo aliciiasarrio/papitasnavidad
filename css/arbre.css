@@ -125,10 +125,11 @@
 }
 .fosc .penjat::before { background: rgba(243, 238, 228, .45); }
 .penjat img { width: 100%; filter: drop-shadow(var(--ombra)); }
-.penjat[data-tipus="campaneta"] { width: 6%; }
+.penjat[data-tipus="campaneta"],
+.penjat[data-tipus="noel"] { width: 6%; }
 .penjat[data-tipus="angel"],
 .penjat[data-tipus="ninot"] { width: 7.5%; }
-.penjat[data-tipus="taronja"] { width: 8.5%; }
+.penjat[data-tipus="pinya"] { width: 10.5%; }
 .penjat[data-tipus="penjoll"] { width: 15%; container-type: inline-size; }
 .penjat__nom {
   position: absolute;
