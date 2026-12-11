@@ -93,8 +93,8 @@
 
 .avet {
   position: relative;
-  height: min(76vh, 48rem);
-  aspect-ratio: 603 / 1100;
+  width: min(100%, calc(min(76vh, 48rem) * 890 / 1200));
+  aspect-ratio: 890 / 1200;
   cursor: pointer;
 }
 .avet__foto {
@@ -109,7 +109,7 @@
 
 .penjat {
   position: absolute;
-  width: 12.5%;
+  width: 9.5%;
   transform: translateX(-50%);
   transform-origin: 50% -0.9rem;
   animation: penja .6s var(--suau) both, gronxa 3.4s ease-in-out .6s infinite alternate;
@@ -125,11 +125,11 @@
 }
 .fosc .penjat::before { background: rgba(243, 238, 228, .45); }
 .penjat img { width: 100%; filter: drop-shadow(var(--ombra)); }
-.penjat[data-tipus="campaneta"] { width: 8%; }
+.penjat[data-tipus="campaneta"] { width: 6%; }
 .penjat[data-tipus="angel"],
-.penjat[data-tipus="ninot"] { width: 10%; }
-.penjat[data-tipus="taronja"] { width: 11%; }
-.penjat[data-tipus="penjoll"] { width: 16%; container-type: inline-size; }
+.penjat[data-tipus="ninot"] { width: 7.5%; }
+.penjat[data-tipus="taronja"] { width: 8.5%; }
+.penjat[data-tipus="penjoll"] { width: 15%; container-type: inline-size; }
 .penjat__nom {
   position: absolute;
   left: 50%;
@@ -175,9 +175,9 @@
 
 .avet__estrella {
   position: absolute;
-  left: 55%;
+  left: 50.5%;
   top: 0;
-  width: 32%;
+  width: 24%;
   translate: -50% -55%;
   scale: 0;
   rotate: -40deg;
@@ -199,5 +199,5 @@
   .safata { gap: .4rem; margin: 1.6rem 0 1.4rem; }
   .safata__adorn { font-size: .66rem; }
   .safata__adorn img { width: 50px; height: 50px; padding: .35rem; }
-  .avet { height: min(58vh, 30rem); margin-bottom: 1.6rem; }
+  .avet { width: min(100%, calc(min(58vh, 30rem) * 890 / 1200)); margin-bottom: 1.6rem; }
 }
