@@ -54,7 +54,14 @@
   }
 }
 
-/* Capes: estels (1), plaça (2), text (4) */
+/* Capes: estels (1), plaça (2), neu (3), text (4) */
+.desitjos__neu {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
 .placa {
   position: absolute;
   right: 0;

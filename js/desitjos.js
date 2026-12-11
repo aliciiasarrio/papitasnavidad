@@ -97,3 +97,101 @@ formDesig.addEventListener('submit', (event) => {
 creaEstelsDeFons();
 desitjosGuardats.forEach((desig) => pintaEstelDesig(desig, false));
 actualitzaComptadorDesitjos();
+
+// ---------- Nevada opcional damunt la plaça ----------
+const seccioDesitjos = document.getElementById('desitjos');
+const canvasNeu = document.getElementById('neu');
+const contextNeu = canvasNeu.getContext('2d');
+const botoNeu = document.getElementById('botoNeu');
+
+let flocs = [];
+let nevant = false;
+let neuVisible = false;
+let bucleNeuActiu = false;
+let ampleNeu = 0;
+let altNeu = 0;
+
+function preparaFlocs() {
+  ampleNeu = canvasNeu.width = seccioDesitjos.clientWidth;
+  altNeu = canvasNeu.height = seccioDesitjos.clientHeight;
+  const quantitat = Math.max(24, Math.round(ampleNeu / 8));
+  flocs = Array.from({ length: quantitat }, () => ({
+    x: Math.random() * ampleNeu,
+    y: Math.random() * altNeu,
+    radi: atzar(1, 3),
+    velocitat: atzar(0.5, 1.6),
+    oscilacio: Math.random() * 6,
+  }));
+}
+
+function dibuixaFlocs() {
+  contextNeu.clearRect(0, 0, ampleNeu, altNeu);
+  if (!nevant) return;
+
+  contextNeu.fillStyle = 'rgba(255, 255, 255, .85)';
+  flocs.forEach((floc) => {
+    contextNeu.beginPath();
+    contextNeu.arc(floc.x, floc.y, floc.radi, 0, Math.PI * 2);
+    contextNeu.fill();
+  });
+}
+
+function animaNeu() {
+  if (!nevant || !neuVisible) {
+    contextNeu.clearRect(0, 0, ampleNeu, altNeu);
+    bucleNeuActiu = false;
+    return;
+  }
+
+  flocs.forEach((floc) => {
+    floc.y += floc.velocitat;
+    floc.oscilacio += 0.02;
+    floc.x += Math.sin(floc.oscilacio) * 0.5;
+    if (floc.y > altNeu) {
+      floc.y = -4;
+      floc.x = Math.random() * ampleNeu;
+    }
+  });
+
+  dibuixaFlocs();
+  requestAnimationFrame(animaNeu);
+}
+
+function arrancaNeuSiCal() {
+  if (!nevant || !neuVisible) return;
+  if (reduirMoviment) {
+    dibuixaFlocs();
+    return;
+  }
+  if (bucleNeuActiu) return;
+  bucleNeuActiu = true;
+  requestAnimationFrame(animaNeu);
+}
+
+botoNeu.addEventListener('click', () => {
+  nevant = !nevant;
+  botoNeu.setAttribute('aria-pressed', String(nevant));
+  botoNeu.textContent = nevant ? 'Para la neu' : 'Fes que neve';
+
+  if (nevant) {
+    preparaFlocs();
+    arrancaNeuSiCal();
+  } else {
+    contextNeu.clearRect(0, 0, ampleNeu, altNeu);
+  }
+});
+
+new IntersectionObserver(([entrada]) => {
+  neuVisible = entrada.isIntersecting;
+  if (neuVisible) {
+    arrancaNeuSiCal();
+  } else if (nevant) {
+    contextNeu.clearRect(0, 0, ampleNeu, altNeu);
+  }
+}).observe(seccioDesitjos);
+
+window.addEventListener('resize', () => {
+  if (!nevant) return;
+  preparaFlocs();
+  if (reduirMoviment && neuVisible) dibuixaFlocs();
+});
