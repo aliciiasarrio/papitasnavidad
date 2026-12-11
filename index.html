@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/portada.css">
   <link rel="stylesheet" href="css/advent.css">
   <link rel="stylesheet" href="css/arbre.css">
+  <link rel="stylesheet" href="css/desitjos.css">
   <link rel="stylesheet" href="css/peu.css">
   <link rel="stylesheet" href="css/trineu.css">
 </head>
@@ -158,6 +159,23 @@
       </div>
     </section>
 
+    <section class="desitjos fosc" id="desitjos">
+      <div class="desitjos__cel" id="cel" aria-hidden="true"></div>
+      <div class="placa" aria-hidden="true"><img src="img/placa-nit.webp" alt=""></div>
+
+      <div class="desitjos__contingut revela">
+        <p class="kicker etiqueta">Joc 03 · Desitjos</p>
+        <h2 class="titol-seccio">Un desig al cel<br>de València</h2>
+        <form class="desig" id="formDesig">
+          <label class="amagat" for="textDesig">Escriu el teu desig</label>
+          <textarea id="textDesig" maxlength="90" rows="2" placeholder="Enguany desitge…" required></textarea>
+          <button class="boto boto--roig" type="submit">Envia’l al cel</button>
+        </form>
+        <p class="desitjos__peu">
+          <span><b id="desitjosCompte">0</b> <span id="desitjosText">desitjos brillen</span> sobre la plaça</span>
+        </p>
+      </div>
+    </section>
 
   </main>
 
@@ -210,6 +228,7 @@
   <script src="js/portada.js" defer></script>
   <script src="js/advent.js" defer></script>
   <script src="js/avet.js" defer></script>
+  <script src="js/desitjos.js" defer></script>
   <script src="js/trineu.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
