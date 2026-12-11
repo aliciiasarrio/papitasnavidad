@@ -5,6 +5,8 @@ const capaLlums = document.getElementById('llums');
 const estrellaDalt = document.getElementById('estrellaDalt');
 const botoLlums = document.getElementById('botoLlums');
 const botoEstrella = document.getElementById('botoEstrella');
+const campNom = document.getElementById('campNom');
+const nomPenjoll = document.getElementById('nomPenjoll');
 const MAX_ADORNS = 40;
 
 // posicions en % de la foto perquè escalen en qualsevol pantalla
@@ -46,6 +48,13 @@ function penja(adorn) {
   penjat.style.top = `${adorn.y}%`;
   penjat.style.animationDelay = `0s, ${atzar(-3, 0).toFixed(2)}s`;
   penjat.innerHTML = `<img src="img/retalls/${adorn.tipus}.webp" alt="">`;
+  if (adorn.nom) {
+    const etiquetaNom = document.createElement('span');
+    etiquetaNom.className = 'penjat__nom';
+    etiquetaNom.textContent = adorn.nom;
+    etiquetaNom.style.setProperty('--lletres', adorn.nom.length);
+    penjat.appendChild(etiquetaNom);
+  }
   capaAdorns.appendChild(penjat);
 }
 
@@ -58,6 +67,16 @@ function comptaAdorns() {
 function afegeixAdorn(x, y) {
   const tipus = document.querySelector('input[name="adorn"]:checked').value;
   const adorn = { tipus, x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 };
+  if (tipus === 'penjoll') {
+    const nom = nomPenjoll.value.trim();
+    if (!nom) {
+      mostraAvis('Escriu primer un nom per al penjoll.');
+      nomPenjoll.focus();
+      return;
+    }
+    adorn.nom = nom;
+    memoria.guarda('nadal-nom', nom);
+  }
   estatAvet.adorns.push(adorn);
   if (estatAvet.adorns.length > MAX_ADORNS) {
     estatAvet.adorns.shift();
@@ -77,6 +96,20 @@ avet.addEventListener('click', (e) => {
 
 avet.addEventListener('keydown', (e) => {
   if (e.key !== 'Enter' && e.key !== ' ') return;
+  e.preventDefault();
+  const punt = puntAtzar();
+  afegeixAdorn(punt.x, punt.y);
+});
+
+nomPenjoll.value = memoria.llig('nadal-nom', '');
+campNom.hidden = document.querySelector('input[name="adorn"]:checked').value !== 'penjoll';
+document.querySelector('.safata').addEventListener('change', (e) => {
+  if (e.target.name !== 'adorn') return;
+  campNom.hidden = e.target.value !== 'penjoll';
+  if (!campNom.hidden) nomPenjoll.focus();
+});
+nomPenjoll.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter') return;
   e.preventDefault();
   const punt = puntAtzar();
   afegeixAdorn(punt.x, punt.y);
