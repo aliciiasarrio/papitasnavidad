@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/portada.css">
   <link rel="stylesheet" href="css/arbre.css">
   <link rel="stylesheet" href="css/peu.css">
+  <link rel="stylesheet" href="css/trineu.css">
 </head>
 <body>
 
@@ -160,6 +161,12 @@
     </details>
   </footer>
 
+  <button class="trineu" id="trineu" type="button" aria-label="Pare Noel amb el trineu: toca’l per a fer caure regals" hidden>
+    <img src="img/retalls/trineu.webp" alt="">
+  </button>
+  <div class="regals" id="regals" aria-hidden="true"></div>
+  <p class="regals__compte" id="regalsCompte" hidden><img src="img/retalls/regal-marro.webp" alt=""> <b id="regalsNum">0</b> <span id="regalsText">regals</span></p>
+
   <!-- avís curt -->
   <p class="avis" id="avis" role="status" aria-live="polite"></p>
 
@@ -167,6 +174,7 @@
   <script src="js/compte.js" defer></script>
   <script src="js/portada.js" defer></script>
   <script src="js/avet.js" defer></script>
+  <script src="js/trineu.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>
