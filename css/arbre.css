@@ -129,7 +129,7 @@
 .penjat[data-tipus="noel"] { width: 6%; }
 .penjat[data-tipus="angel"],
 .penjat[data-tipus="ninot"] { width: 7.5%; }
-.penjat[data-tipus="pinya"] { width: 10.5%; }
+.penjat[data-tipus="pinya"] { width: 8.5%; }
 .penjat[data-tipus="penjoll"] { width: 15%; container-type: inline-size; }
 .penjat__nom {
   position: absolute;
