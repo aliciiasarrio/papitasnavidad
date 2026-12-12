@@ -211,6 +211,15 @@
   color: var(--roig);
 }
 
+.repte__ronda {
+  font-size: .85rem;
+  color: var(--gris);
+}
+
+.repte__ronda b {
+  color: var(--tinta);
+}
+
 .torn {
   display: flex;
   flex-wrap: wrap;
@@ -688,6 +697,104 @@
   text-align: center;
 }
 
+/* Repte 05: llums en binari */
+.bombetes {
+  width: 100%;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding-top: 1.3rem;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  border-top: 2px solid var(--pi);
+}
+
+.bombeta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .8rem;
+  padding: 0 0 .3rem;
+  border: 0;
+  background: none;
+  color: var(--gris);
+  font-family: var(--display);
+  font-size: clamp(.75rem, 1.7vw, 1.1rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: color .25s;
+}
+
+.bombeta::before {
+  content: "";
+  position: absolute;
+  top: -1.3rem;
+  left: 50%;
+  width: 2px;
+  height: 1.3rem;
+  margin-left: -1px;
+  background: var(--pi);
+}
+
+.bombeta__llum {
+  width: clamp(1.5rem, 4.6vw, 2.8rem);
+  aspect-ratio: 3 / 4;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: rgba(18, 20, 19, .14);
+  transition: background-color .25s, box-shadow .25s;
+}
+
+.bombeta[aria-pressed="true"] {
+  color: var(--tinta);
+}
+
+.bombeta[aria-pressed="true"] .bombeta__llum {
+  background: #ffc857;
+  box-shadow: 0 0 10px 3px rgba(255, 196, 92, .85), 0 0 26px 8px rgba(255, 170, 60, .35);
+}
+
+.bombeta[aria-pressed="true"]:nth-child(3n+2) .bombeta__llum {
+  background: #ff5a5f;
+  box-shadow: 0 0 10px 3px rgba(255, 70, 76, .8), 0 0 26px 8px rgba(255, 50, 60, .3);
+}
+
+.bombeta[aria-pressed="true"]:nth-child(3n) .bombeta__llum {
+  background: #3fcf7a;
+  box-shadow: 0 0 10px 3px rgba(80, 230, 130, .8), 0 0 26px 8px rgba(60, 200, 110, .3);
+}
+
+.binari__estat {
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  color: var(--gris);
+}
+
+.binari__estat b {
+  color: var(--roig);
+  letter-spacing: 0;
+}
+
+/* Repte 07: caça l'error */
+.codi--tria .codi__linia {
+  cursor: pointer;
+}
+
+.codi--tria .codi__linia:hover {
+  background: rgba(243, 238, 228, .1);
+}
+
+.codi--tria.resolt .codi__linia {
+  pointer-events: none;
+}
+
+.codi__linia.trobada {
+  background: rgba(31, 107, 64, .7);
+}
+
 @media (max-width: 899px) {
   .reptes { padding: 5.5rem var(--marge); }
   .reptes__cos { grid-template-columns: 1fr; }
@@ -700,5 +807,6 @@
   .bucle,
   .estructures { grid-template-columns: 1fr; }
   .eixida { min-height: 11rem; font-size: .86rem; }
+  .binari__estat { font-size: 1.35rem; }
   .vector li { width: 2.5rem; }
 }

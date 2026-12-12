@@ -585,6 +585,84 @@ document.getElementById('rutaReinicia').addEventListener('click', iniciaRuta);
 reinicisReptes.push(iniciaRuta);
 iniciaRuta();
 
+// ---------- Repte 05: Llums en binari ----------
+const PESOS_BINARI = [128, 64, 32, 16, 8, 4, 2, 1];
+const RONDES_BINARI = [
+  { objectiu: 6, pista: 'el dia de gener que se celebren els Reis' },
+  { objectiu: 24, pista: 'el dia de la Nit de Nadal' },
+  { objectiu: 25, pista: 'el dia de Nadal' },
+  { objectiu: 31, pista: 'l’últim dia de l’any' },
+  { objectiu: 78, pista: 'el codi ASCII de la N de Nadal' },
+];
+
+const bombetesBinari = document.getElementById('bombetes');
+let bitsBinari = [];
+let rondaBinari = 0;
+let binariBloquejat = false;
+let temporitzadorBinari;
+
+bombetesBinari.innerHTML = PESOS_BINARI.map((pes, index) => `
+  <button class="bombeta" type="button" data-i="${index}" aria-pressed="false" aria-label="Llum que val ${pes}">
+    <span class="bombeta__llum"></span>${pes}
+  </button>`).join('');
+
+const botonsBit = [...bombetesBinari.children];
+
+function sumaActualBits() {
+  return PESOS_BINARI.reduce((acumulat, pes, index) => acumulat + (bitsBinari[index] ? pes : 0), 0);
+}
+
+function pintaBinari() {
+  const ronda = RONDES_BINARI[rondaBinari];
+  botonsBit.forEach((boto, index) => boto.setAttribute('aria-pressed', String(bitsBinari[index])));
+  document.getElementById('binariObjectiu').textContent = ronda.objectiu;
+  document.getElementById('binariPer').textContent = ronda.pista;
+  document.getElementById('binariBits').textContent = bitsBinari.map(Number).join('');
+  document.getElementById('binariSuma').textContent = sumaActualBits();
+  document.getElementById('binariRonda').textContent = rondaBinari + 1;
+}
+
+function obriRondaBinari(index) {
+  rondaBinari = index;
+  bitsBinari = PESOS_BINARI.map(() => false);
+  binariBloquejat = false;
+  pintaBinari();
+}
+
+bombetesBinari.addEventListener('click', (event) => {
+  const boto = event.target.closest('.bombeta');
+  if (!boto || binariBloquejat) return;
+
+  const index = Number(boto.dataset.i);
+  bitsBinari[index] = !bitsBinari[index];
+  pintaBinari();
+  mostraMissatgeRepte('binari', '');
+
+  const ronda = RONDES_BINARI[rondaBinari];
+  if (sumaActualBits() !== ronda.objectiu) return;
+
+  binariBloquejat = true;
+  const resultat = `${ronda.objectiu} en binari és ${bitsBinari.map(Number).join('')}.`;
+  if (rondaBinari + 1 === RONDES_BINARI.length) {
+    mostraMissatgeRepte('binari', `${resultat} Ja saps comptar amb llums!`, 'be');
+    marcaRepteSuperat('binari');
+    return;
+  }
+
+  mostraMissatgeRepte('binari', `${resultat} Molt bé!`, 'be');
+  temporitzadorBinari = setTimeout(() => obriRondaBinari(rondaBinari + 1), 1700);
+});
+
+function iniciaBinari() {
+  clearTimeout(temporitzadorBinari);
+  obriRondaBinari(0);
+  mostraMissatgeRepte('binari', '');
+}
+
+document.getElementById('binariReinicia').addEventListener('click', iniciaBinari);
+reinicisReptes.push(iniciaBinari);
+iniciaBinari();
+
 // ---------- Repte 06: La pila i la cua (LIFO i FIFO) ----------
 const OBJECTES_PILA = {
   blau: { nom: 'regal blau', foto: 'regal-blau' },
@@ -733,6 +811,95 @@ document.getElementById('pilaReinicia').addEventListener('click', iniciaPila);
 reinicisReptes.push(() => {
   if (partidaPila) iniciaPila();
 });
+
+// ---------- Repte 07: Caça l'error (depuració) ----------
+const PROGRAMES_ERROR = [
+  {
+    vol: 'Hauria de comptar els dies que falten per a Nadal i, en acabar, felicitar-lo.',
+    linies: ['int dies = 24;', 'while (dies > 0) {', '    escriu("Falten " + dies + " dies");', '    dies = dies + 1;', '}', 'escriu("Bon Nadal!");'],
+    mal: 3,
+    be: '    dies = dies - 1;',
+    pista: 'Esta línia està bé. Fixa’t en com canvia «dies» a cada volta.',
+    perque: 'Sumant 1, «dies» no arriba mai a 0 i el bucle no s’acaba: és un bucle infinit. Calia restar.',
+  },
+  {
+    vol: 'Hauria de guardar 10 boles roges en un vector.',
+    linies: ['String[] boles = new String[10];', 'for (int i = 0; i <= 10; i++) {', '    boles[i] = "roja";', '}'],
+    mal: 1,
+    be: 'for (int i = 0; i < 10; i++) {',
+    pista: 'Esta línia està bé. Compta quantes voltes fa el bucle.',
+    perque: 'Un vector de 10 caselles va de la 0 a la 9. Amb «<=» el bucle intenta escriure en la casella 10, que no existix.',
+  },
+  {
+    vol: 'Hauria de desitjar un bon any després de les 12 campanades.',
+    linies: ['int raims = 0;', 'for (int c = 1; c <= 12; c++) {', '    raims = raims + 1;', '}', 'if (raims != 12) {', '    escriu("Feliç any nou!");', '}'],
+    mal: 4,
+    be: 'if (raims == 12) {',
+    pista: 'Esta línia està bé. Mira quan s’escriu la felicitació.',
+    perque: 'La condició està al revés: «!=» vol dir «diferent de». Amb els 12 raïms menjats, no felicitaria mai.',
+  },
+];
+
+const errorCodi = document.getElementById('errorCodi');
+const botoErrorSeguent = document.getElementById('errorSeguent');
+let rondaError = 0;
+
+function pintaProgramaError() {
+  const programa = PROGRAMES_ERROR[rondaError];
+  document.getElementById('errorVol').textContent = programa.vol;
+  document.getElementById('errorRonda').textContent = rondaError + 1;
+  errorCodi.classList.remove('resolt');
+  errorCodi.innerHTML = '';
+
+  programa.linies.forEach((text, index) => {
+    const boto = document.createElement('button');
+    boto.type = 'button';
+    boto.className = 'codi__linia';
+    boto.dataset.n = index;
+    boto.textContent = text;
+    errorCodi.appendChild(boto);
+  });
+
+  botoErrorSeguent.hidden = true;
+  mostraMissatgeRepte('error', '');
+}
+
+errorCodi.addEventListener('click', (event) => {
+  const boto = event.target.closest('.codi__linia');
+  if (!boto) return;
+
+  const programa = PROGRAMES_ERROR[rondaError];
+  if (Number(boto.dataset.n) !== programa.mal) {
+    sacsejaElement(boto);
+    mostraMissatgeRepte('error', programa.pista, 'mal');
+    return;
+  }
+
+  boto.textContent = programa.be;
+  boto.classList.add('trobada');
+  errorCodi.classList.add('resolt');
+  mostraMissatgeRepte('error', programa.perque, 'be');
+
+  if (rondaError + 1 === PROGRAMES_ERROR.length) {
+    marcaRepteSuperat('error');
+  } else {
+    botoErrorSeguent.hidden = false;
+  }
+});
+
+botoErrorSeguent.addEventListener('click', () => {
+  rondaError++;
+  pintaProgramaError();
+});
+
+function iniciaError() {
+  rondaError = 0;
+  pintaProgramaError();
+}
+
+document.getElementById('errorReinicia').addEventListener('click', iniciaError);
+reinicisReptes.push(iniciaError);
+iniciaError();
 
 // ---------- Navegació entre pestanyes i reinici general ----------
 function obriRepte(id) {

@@ -169,7 +169,7 @@
         <div class="reptes__info">
           <p class="cap-seccio__intro">El Nadal explicat amb arbres binaris, monticles, grafs i piles. Resol els reptes pas a pas.</p>
           <p class="reptes__estat">
-            <span><b id="reptesSuperats">0</b> de <span id="reptesTotal">5</span> superats</span>
+            <span><b id="reptesSuperats">0</b> de <span id="reptesTotal">7</span> superats</span>
             <button class="enllac" id="reptesReinicia" type="button">Torna a començar</button>
           </p>
         </div>
@@ -181,7 +181,9 @@
           <li><button class="pestanya" type="button" data-repte="abc" aria-pressed="false"><b class="pestanya__num">02</b><span class="pestanya__nom">L’arbre binari de cerca<small>Arbres binaris</small></span><span class="pestanya__marca" aria-hidden="true"></span></button></li>
           <li><button class="pestanya" type="button" data-repte="munt" aria-pressed="false"><b class="pestanya__num">03</b><span class="pestanya__nom">El monticle de regals<small>Monticles</small></span><span class="pestanya__marca" aria-hidden="true"></span></button></li>
           <li><button class="pestanya" type="button" data-repte="ruta" aria-pressed="false"><b class="pestanya__num">04</b><span class="pestanya__nom">La ruta dels Reis<small>Grafs</small></span><span class="pestanya__marca" aria-hidden="true"></span></button></li>
+          <li><button class="pestanya" type="button" data-repte="binari" aria-pressed="false"><b class="pestanya__num">05</b><span class="pestanya__nom">Llums en binari<small>Sistema binari</small></span><span class="pestanya__marca" aria-hidden="true"></span></button></li>
           <li><button class="pestanya" type="button" data-repte="pila" aria-pressed="false"><b class="pestanya__num">06</b><span class="pestanya__nom">La pila i la cua<small>Piles i cues</small></span><span class="pestanya__marca" aria-hidden="true"></span></button></li>
+          <li><button class="pestanya" type="button" data-repte="error" aria-pressed="false"><b class="pestanya__num">07</b><span class="pestanya__nom">Caça l’error<small>Depuració</small></span><span class="pestanya__marca" aria-hidden="true"></span></button></li>
         </ol>
 
         <div class="reptes__panells">
@@ -253,6 +255,22 @@
             </div>
           </article>
 
+          <article class="repte" id="repte-binari" hidden>
+            <header class="repte__cap">
+              <p class="kicker etiqueta">Repte 05 · Sistema binari</p>
+              <h3 class="repte__titol">Llums en binari</h3>
+              <p class="repte__text">Huit llums són un <b>byte</b>. Cada llum val el doble que el de la seua dreta: 128, 64, 32, 16, 8, 4, 2 i 1. Encén els que facen falta perquè sumen el número que es demana.</p>
+            </header>
+            <p class="torn"><span>Has de sumar</span><b class="torn__valor" id="binariObjectiu"></b><span id="binariPer"></span></p>
+            <div class="bombetes" id="bombetes"></div>
+            <p class="binari__estat"><span id="binariBits">00000000</span> = <b id="binariSuma">0</b></p>
+            <div class="repte__peu">
+              <p class="repte__missatge" id="binariMissatge" role="status"></p>
+              <p class="repte__ronda">Número <b id="binariRonda">1</b> de 5</p>
+              <button class="enllac" id="binariReinicia" type="button">Torna a jugar</button>
+            </div>
+          </article>
+
           <article class="repte" id="repte-pila" hidden>
             <header class="repte__cap">
               <p class="kicker etiqueta">Repte 06 · Piles i cues</p>
@@ -269,6 +287,22 @@
             <div class="repte__peu">
               <p class="repte__missatge" id="pilaMissatge" role="status"></p>
               <button class="enllac" id="pilaReinicia" type="button">Torna a jugar</button>
+            </div>
+          </article>
+
+          <article class="repte" id="repte-error" hidden>
+            <header class="repte__cap">
+              <p class="kicker etiqueta">Repte 07 · Depuració</p>
+              <h3 class="repte__titol">Caça l’error</h3>
+              <p class="repte__text">Tres programes de Nadal, i cada un té <b>una línia</b> equivocada. Llig què hauria de fer i toca la línia que falla.</p>
+            </header>
+            <p class="torn"><span id="errorVol"></span></p>
+            <div class="codi codi--tria" id="errorCodi"></div>
+            <div class="repte__peu">
+              <button class="boto boto--roig" id="errorSeguent" type="button" hidden>Programa següent</button>
+              <p class="repte__missatge" id="errorMissatge" role="status"></p>
+              <p class="repte__ronda">Programa <b id="errorRonda">1</b> de 3</p>
+              <button class="enllac" id="errorReinicia" type="button">Torna a jugar</button>
             </div>
           </article>
         </div>
