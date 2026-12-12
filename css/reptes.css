@@ -405,6 +405,225 @@
   opacity: .22;
 }
 
+/* Blocs de codi per als reptes de programació */
+.codi {
+  counter-reset: linia;
+  padding: .9rem 0;
+  background: var(--tinta);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: .85rem;
+  font-weight: 500;
+  line-height: 2;
+  font-variant-ligatures: none;
+  overflow-x: auto;
+}
+
+.codi__linia {
+  display: block;
+  width: 100%;
+  min-width: max-content;
+  padding: 0 1.1rem 0 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  white-space: pre;
+  transition: background-color .25s, opacity .25s;
+}
+
+.codi__linia::before {
+  counter-increment: linia;
+  content: counter(linia);
+  display: inline-block;
+  width: 2.6rem;
+  padding-right: .9rem;
+  text-align: right;
+  color: rgba(243, 238, 228, .35);
+}
+
+.codi :focus-visible {
+  outline-color: var(--or);
+}
+
+.codi__linia.activa {
+  background: rgba(216, 168, 63, .2);
+}
+
+.codi--passos .codi__linia {
+  opacity: .38;
+}
+
+.codi--passos .codi__linia.feta,
+.codi--passos .codi__linia.activa {
+  opacity: 1;
+}
+
+/* Repte 04: mapa i ruta dels Reis */
+.mapa {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  max-width: 38rem;
+  margin: 0 auto;
+  aspect-ratio: 5 / 4;
+}
+
+.mapa .linia {
+  height: 3px;
+  margin-top: -1.5px;
+  background: rgba(18, 20, 19, .18);
+  transition: background-color .3s;
+}
+
+.mapa .linia.fet {
+  background: var(--roig);
+}
+
+.mapa__km {
+  position: absolute;
+  z-index: 1;
+  padding: 0 .35rem;
+  background: var(--paper);
+  color: var(--gris);
+  transform: translate(-50%, -50%);
+  font-family: var(--text);
+  font-size: clamp(.66rem, 2.2cqw, .8rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: color .3s;
+}
+
+.mapa__km.fet {
+  color: var(--roig);
+}
+
+.poble {
+  position: absolute;
+  z-index: 2;
+  padding: .35rem .75rem;
+  border: 1px solid var(--tinta);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--tinta);
+  transform: translate(-50%, -50%);
+  font-family: var(--text);
+  font-size: clamp(.68rem, 2.5cqw, .92rem);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .25s, color .25s, border-color .25s;
+}
+
+.poble--desti {
+  background: var(--or);
+  border-color: var(--or);
+}
+
+.poble.possible {
+  border-color: var(--roig);
+  color: var(--roig);
+  animation: batec 2s infinite;
+}
+
+.poble.possible:hover {
+  background: var(--roig);
+  color: var(--paper);
+}
+
+.poble.visitat {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--paper);
+}
+
+.poble.actual {
+  background: var(--roig);
+  border-color: var(--roig);
+  color: var(--paper);
+}
+
+/* Repte 06: la pila i la cua */
+.estructures {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.6rem;
+  align-items: start;
+}
+
+.estructura__caixa {
+  min-width: 0;
+}
+
+.estructura {
+  display: flex;
+  gap: .5rem;
+  min-height: 15.5rem;
+  padding: .8rem;
+}
+
+.estructura[data-tipus="pila"] {
+  flex-direction: column-reverse;
+  width: min(100%, 15rem);
+  margin: 0 auto;
+  border: 2px solid var(--tinta);
+  border-top: 0;
+}
+
+.estructura[data-tipus="cua"] {
+  align-items: center;
+  border-top: 2px solid var(--tinta);
+  border-bottom: 2px solid var(--tinta);
+  overflow-x: auto;
+}
+
+.estructura__nota {
+  margin-top: .8rem;
+  font-size: .85rem;
+  color: var(--gris);
+  text-align: center;
+}
+
+.cosa {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .4rem .7rem;
+  border: 1px solid var(--linia);
+  background: rgba(255, 255, 255, .55);
+  color: inherit;
+  font-family: var(--text);
+  font-size: .85rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .2s, background-color .2s;
+}
+
+.cosa:hover {
+  border-color: var(--roig);
+  background: rgba(193, 39, 45, .08);
+}
+
+.cosa img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.cosa--nova {
+  animation: penja .45s var(--suau) both;
+}
+
+.estructura[data-tipus="cua"] .cosa {
+  flex: 0 1 6.5rem;
+  flex-direction: column;
+  padding: .6rem .4rem;
+  text-align: center;
+}
+
 @media (max-width: 899px) {
   .reptes { padding: 5.5rem var(--marge); }
   .reptes__cos { grid-template-columns: 1fr; }
@@ -413,5 +632,7 @@
   .pestanya { height: 100%; min-width: 11.5rem; border-bottom: 0; border-right: 1px solid var(--linia); }
   .repte { min-height: 0; padding: 1.4rem; }
   .repte__titol { font-size: 1.85rem; }
+  .codi { font-size: .78rem; }
+  .estructures { grid-template-columns: 1fr; }
   .vector li { width: 2.5rem; }
 }

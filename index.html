@@ -169,7 +169,7 @@
         <div class="reptes__info">
           <p class="cap-seccio__intro">El Nadal explicat amb arbres binaris, monticles, grafs i piles. Resol els reptes pas a pas.</p>
           <p class="reptes__estat">
-            <span><b id="reptesSuperats">0</b> de <span id="reptesTotal">2</span> superats</span>
+            <span><b id="reptesSuperats">0</b> de <span id="reptesTotal">4</span> superats</span>
             <button class="enllac" id="reptesReinicia" type="button">Torna a començar</button>
           </p>
         </div>
@@ -179,6 +179,8 @@
         <ol class="reptes__llista" id="reptesLlista">
           <li><button class="pestanya" type="button" data-repte="abc" aria-pressed="true"><b class="pestanya__num">02</b><span class="pestanya__nom">L’arbre binari de cerca<small>Arbres binaris</small></span><span class="pestanya__marca" aria-hidden="true"></span></button></li>
           <li><button class="pestanya" type="button" data-repte="munt" aria-pressed="false"><b class="pestanya__num">03</b><span class="pestanya__nom">El monticle de regals<small>Monticles</small></span><span class="pestanya__marca" aria-hidden="true"></span></button></li>
+          <li><button class="pestanya" type="button" data-repte="ruta" aria-pressed="false"><b class="pestanya__num">04</b><span class="pestanya__nom">La ruta dels Reis<small>Grafs</small></span><span class="pestanya__marca" aria-hidden="true"></span></button></li>
+          <li><button class="pestanya" type="button" data-repte="pila" aria-pressed="false"><b class="pestanya__num">06</b><span class="pestanya__nom">La pila i la cua<small>Piles i cues</small></span><span class="pestanya__marca" aria-hidden="true"></span></button></li>
         </ol>
 
         <div class="reptes__panells">
@@ -208,6 +210,40 @@
               <button class="boto boto--roig" id="muntFet" type="button">Ja és un monticle</button>
               <p class="repte__missatge" id="muntMissatge" role="status"></p>
               <button class="enllac" id="muntReinicia" type="button">Torna a jugar</button>
+            </div>
+          </article>
+
+          <article class="repte" id="repte-ruta" hidden>
+            <header class="repte__cap">
+              <p class="kicker etiqueta">Repte 04 · Grafs</p>
+              <h3 class="repte__titol">La ruta dels Reis</h3>
+              <p class="repte__text">Els Reis ixen d’<b>Alcoi</b> i han d’arribar a <b>València</b> fent els mínims quilòmetres. Toca els pobles un a un per a traçar el camí. Els números són els quilòmetres de cada carretera (aproximats).</p>
+            </header>
+            <div class="mapa" id="rutaMapa"></div>
+            <p class="torn"><span id="rutaCami">Alcoi</span><b class="torn__valor"><span id="rutaKm">0</span> km</b></p>
+            <div class="repte__peu">
+              <button class="boto" id="rutaDesfes" type="button">Desfés un pas</button>
+              <p class="repte__missatge" id="rutaMissatge" role="status"></p>
+              <button class="enllac" id="rutaReinicia" type="button">Torna a Alcoi</button>
+            </div>
+          </article>
+
+          <article class="repte" id="repte-pila" hidden>
+            <header class="repte__cap">
+              <p class="kicker etiqueta">Repte 06 · Piles i cues</p>
+              <h3 class="repte__titol">La pila i la cua</h3>
+              <p class="repte__text">En una <b>pila</b> ix primer l’últim que ha entrat; en una <b>cua</b>, el primer que ha arribat. El programa s’executa línia a línia: quan arribe a una eixida, toca qui ix.</p>
+            </header>
+            <div class="estructures">
+              <div class="codi codi--passos" id="pilaCodi"></div>
+              <div class="estructura__caixa">
+                <div class="estructura" id="pilaCaixa" data-tipus="pila"></div>
+                <p class="estructura__nota" id="pilaNota"></p>
+              </div>
+            </div>
+            <div class="repte__peu">
+              <p class="repte__missatge" id="pilaMissatge" role="status"></p>
+              <button class="enllac" id="pilaReinicia" type="button">Torna a jugar</button>
             </div>
           </article>
         </div>
