@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nadal a València</title>
-  <meta name="description" content="Tres jocs per a esperar el Nadal a València: un calendari d’Advent, un avet per a decorar i un cel per als desitjos.">
+  <meta name="description" content="Quatre jocs i set reptes d’informàtica per a esperar el Nadal a València: calendari d’Advent, arbre, reptes i un cel per als desitjos.">
 
   <!-- Clash Display (títols) + Switzer (text), de Fontshare -->
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
@@ -78,11 +78,12 @@
 
         <div class="portada__sobre" id="portadaSobre">
           <p class="portada__peu etiqueta">Plaça de l’Ajuntament · nit de desembre</p>
-          <p class="portada__lema">Tres jocs per a esperar el Nadal.</p>
+          <p class="portada__lema">Jocs i reptes per a esperar el Nadal.</p>
           <ol class="jocs">
             <li><a class="joc" href="#calendari"><img src="img/retalls/pastissets.webp" alt=""><span><b class="etiqueta">01</b>Calendari d’Advent</span></a></li>
             <li><a class="joc" href="#arbre"><img src="img/retalls/campaneta.webp" alt=""><span><b class="etiqueta">02</b>Decora l’avet</span></a></li>
-            <li><a class="joc" href="#desitjos"><img src="img/retalls/espelma.webp" alt=""><span><b class="etiqueta">03</b>Un desig al cel</span></a></li>
+            <li><a class="joc" href="#reptes"><img src="img/retalls/trencanous.webp" alt=""><span><b class="etiqueta">03</b>Reptes d’informàtica</span></a></li>
+            <li><a class="joc" href="#desitjos"><img src="img/retalls/espelma.webp" alt=""><span><b class="etiqueta">04</b>Un desig al cel</span></a></li>
           </ol>
         </div>
 
@@ -137,6 +138,7 @@
           <label class="safata__adorn"><input type="radio" name="adorn" value="noel"><img src="img/retalls/noel.webp" alt=""><span>Pare Noel</span></label>
           <label class="safata__adorn"><input type="radio" name="adorn" value="pinya"><img src="img/retalls/pinya.webp" alt=""><span>Pinya</span></label>
           <label class="safata__adorn"><input type="radio" name="adorn" value="penjoll"><img src="img/retalls/penjoll.webp" alt=""><span>Amb nom</span></label>
+          <label class="safata__adorn" id="adornPremi" hidden><input type="radio" name="adorn" value="trencanous"><img src="img/retalls/trencanous.webp" alt=""><span>Trencanous</span></label>
           <p class="safata__nom" id="campNom" hidden>
             <label for="nomPenjoll">Nom per al penjoll</label>
             <input id="nomPenjoll" type="text" maxlength="9" placeholder="El teu nom" autocomplete="off">
@@ -165,15 +167,20 @@
     <section class="reptes" id="reptes">
       <div class="cap-seccio revela">
         <p class="kicker etiqueta">Joc 03 · Reptes d’informàtica</p>
-        <h2 class="titol-seccio">Reptes<br>d’informàtica</h2>
+        <h2 class="titol-seccio">Set reptes<br>d’informàtica</h2>
         <div class="reptes__info">
-          <p class="cap-seccio__intro">El Nadal explicat amb arbres binaris, monticles, grafs i piles. Resol els reptes pas a pas.</p>
+          <p class="cap-seccio__intro">El Nadal explicat amb bucles, arbres binaris, monticles i grafs. Supera’ls tots i tindràs un adorn nou per a l’avet.</p>
           <p class="reptes__estat">
             <span><b id="reptesSuperats">0</b> de <span id="reptesTotal">7</span> superats</span>
             <button class="enllac" id="reptesReinicia" type="button">Torna a començar</button>
           </p>
         </div>
       </div>
+
+      <p class="reptes__premi" id="reptesPremi" hidden>
+        <img src="img/retalls/trencanous.webp" alt="">
+        <span>Set de set! Tens un adorn nou per a l’avet: el Trencanous. <a href="#arbre">Ves a penjar-lo</a></span>
+      </p>
 
       <div class="reptes__cos">
         <ol class="reptes__llista" id="reptesLlista">
@@ -315,7 +322,7 @@
       <div class="placa" aria-hidden="true"><img src="img/placa-nit.webp" alt=""></div>
 
       <div class="desitjos__contingut revela">
-        <p class="kicker etiqueta">Joc 03 · Desitjos</p>
+        <p class="kicker etiqueta">Joc 04 · Desitjos</p>
         <h2 class="titol-seccio">Un desig al cel<br>de València</h2>
         <form class="desig" id="formDesig">
           <label class="amagat" for="textDesig">Escriu el teu desig</label>

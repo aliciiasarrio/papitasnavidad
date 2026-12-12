@@ -40,6 +40,7 @@
   font-weight: 500;
   cursor: pointer;
 }
+.safata__adorn[hidden] { display: none; }
 .safata__adorn input { position: absolute; opacity: 0; pointer-events: none; }
 .safata__adorn img {
   width: 62px;
@@ -126,6 +127,7 @@
 .fosc .penjat::before { background: rgba(243, 238, 228, .45); }
 .penjat img { width: 100%; filter: drop-shadow(var(--ombra)); }
 .penjat[data-tipus="campaneta"],
+.penjat[data-tipus="trencanous"],
 .penjat[data-tipus="noel"] { width: 6%; }
 .penjat[data-tipus="angel"],
 .penjat[data-tipus="ninot"] { width: 7.5%; }

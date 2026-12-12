@@ -25,6 +25,31 @@
   color: var(--roig);
 }
 
+.reptes__premi {
+  max-width: var(--ample);
+  margin: 0 auto 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .7rem 1.1rem;
+  background: var(--or);
+  font-weight: 500;
+}
+
+.reptes__premi[hidden] {
+  display: none;
+}
+
+.reptes__premi img {
+  width: 44px;
+  height: 52px;
+  object-fit: contain;
+}
+
+.reptes__premi a {
+  font-weight: 600;
+}
+
 /* La línia central és el fons que es veu per la separació d'1 px */
 .reptes__cos {
   max-width: var(--ample);
