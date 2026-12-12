@@ -1,0 +1,173 @@
+.desitjos {
+  position: relative;
+  min-height: max(100vh, 46rem);
+  overflow: hidden;
+  padding: 8rem var(--marge) 0;
+  background: var(--nit);
+}
+
+.desitjos__cel {
+  position: absolute;
+  inset: 0 0 26% 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.estel {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: .55;
+  animation: brilla 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes brilla {
+  to { opacity: .1; }
+}
+
+.estel--desig {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  background: #ffe2a0;
+  opacity: 1;
+  box-shadow: 0 0 8px 3px rgba(255, 196, 92, .7);
+  pointer-events: auto;
+  cursor: help;
+  animation: brilla-desig 3s ease-in-out infinite alternate;
+}
+
+.estel--nou {
+  animation: naix 1.4s var(--suau), brilla-desig 3s ease-in-out 1.4s infinite alternate;
+}
+
+@keyframes brilla-desig {
+  to { box-shadow: 0 0 14px 5px rgba(255, 196, 92, .4); }
+}
+
+@keyframes naix {
+  from {
+    scale: 4;
+    opacity: 0;
+  }
+}
+
+/* Capes: estels (1), plaça (2), neu (3), text (4) */
+.desitjos__neu {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.placa {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  width: min(62vw, 1100px);
+  pointer-events: none;
+}
+
+.placa::before,
+.placa::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+}
+
+.placa::before {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 30%;
+  background: linear-gradient(to right, var(--nit), rgba(13, 27, 38, 0));
+}
+
+.placa::after {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22%;
+  background: linear-gradient(to top, var(--tinta), rgba(18, 20, 19, 0));
+}
+
+.desitjos__contingut {
+  position: relative;
+  z-index: 4;
+  max-width: 31rem;
+  padding-bottom: 4rem;
+}
+
+.desig {
+  display: flex;
+  gap: .6rem;
+  margin-top: 2rem;
+}
+
+.desig textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 3.3rem;
+  padding: .8rem 1rem;
+  border: 1px solid var(--linia-clara);
+  background: rgba(243, 238, 228, .07);
+  color: var(--paper);
+  line-height: 1.4;
+  resize: none;
+}
+
+.desig textarea::placeholder {
+  color: rgba(243, 238, 228, .45);
+}
+
+.desig .boto {
+  flex: none;
+}
+
+.desitjos__peu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1.4rem;
+  margin-top: 1.2rem;
+  font-size: .9rem;
+  color: var(--gris-clar);
+}
+
+.desitjos__peu b {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--or);
+}
+
+.nota {
+  position: fixed;
+  z-index: 150;
+  max-width: 15rem;
+  margin: 0;
+  padding: .7rem .95rem;
+  background: var(--paper);
+  color: var(--tinta);
+  font-family: var(--display);
+  font-size: .95rem;
+  font-weight: 500;
+  line-height: 1.25;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  pointer-events: none;
+  transition: transform 2.4s cubic-bezier(.45, .05, .3, 1), opacity 2.4s ease-in;
+}
+
+@media (max-width: 899px) {
+  .desitjos { padding-bottom: 58vw; }
+  .placa { width: 100%; }
+  .placa::before { display: none; }
+  .desitjos__contingut { padding-bottom: 2rem; }
+}
+
+@media (max-width: 600px) {
+  .desig { flex-direction: column; }
+}
