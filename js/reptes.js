@@ -315,6 +315,335 @@ document.getElementById('muntReinicia').addEventListener('click', iniciaMonticle
 reinicisReptes.push(iniciaMonticle);
 iniciaMonticle();
 
+// ---------- Repte 04: La ruta dels Reis (grafs i Dijkstra) ----------
+const POBLES_RUTA = {
+  valencia: { nom: 'València', x: 52, y: 8 },
+  alzira: { nom: 'Alzira', x: 40, y: 32 },
+  cullera: { nom: 'Cullera', x: 76, y: 30 },
+  xativa: { nom: 'Xàtiva', x: 31, y: 55 },
+  gandia: { nom: 'Gandia', x: 81, y: 60 },
+  ontinyent: { nom: 'Ontinyent', x: 14, y: 76 },
+  alcoi: { nom: 'Alcoi', x: 42, y: 91 },
+};
+
+const CARRETERES_RUTA = [
+  ['alcoi', 'ontinyent', 35],
+  ['alcoi', 'xativa', 50],
+  ['alcoi', 'gandia', 60],
+  ['ontinyent', 'xativa', 28],
+  ['xativa', 'alzira', 22],
+  ['xativa', 'gandia', 45],
+  ['gandia', 'cullera', 30],
+  ['alzira', 'cullera', 20],
+  ['alzira', 'valencia', 40],
+  ['cullera', 'valencia', 40],
+];
+
+const ORIGEN_RUTA = 'alcoi';
+const DESTI_RUTA = 'valencia';
+const MAPA_PROPORCIO = 5 / 4;
+const rutaMapa = document.getElementById('rutaMapa');
+const clauCarretera = (a, b) => [a, b].sort().join('-');
+
+let rutaActual = [ORIGEN_RUTA];
+let rutaAcabada = false;
+
+function veinsDe(poble) {
+  return CARRETERES_RUTA
+    .filter(([a, b]) => a === poble || b === poble)
+    .map(([a, b, km]) => ({ poble: a === poble ? b : a, km }));
+}
+
+function dijkstraMinim(origen, desti) {
+  const distancies = {};
+  const pendents = new Set(Object.keys(POBLES_RUTA));
+  pendents.forEach((poble) => { distancies[poble] = Infinity; });
+  distancies[origen] = 0;
+
+  while (pendents.size) {
+    const actual = [...pendents].reduce((a, b) => (distancies[a] <= distancies[b] ? a : b));
+    pendents.delete(actual);
+    veinsDe(actual).forEach(({ poble, km }) => {
+      if (distancies[actual] + km < distancies[poble]) {
+        distancies[poble] = distancies[actual] + km;
+      }
+    });
+  }
+  return distancies[desti];
+}
+
+const pecesMapa = {};
+CARRETERES_RUTA.forEach(([a, b, km]) => {
+  const liniaCarretera = dibuixaLinia(rutaMapa, POBLES_RUTA[a], POBLES_RUTA[b], MAPA_PROPORCIO);
+  const etiquetaKm = document.createElement('span');
+  etiquetaKm.className = 'mapa__km';
+  etiquetaKm.textContent = km;
+  posicionaPercent(etiquetaKm, {
+    x: (POBLES_RUTA[a].x + POBLES_RUTA[b].x) / 2,
+    y: (POBLES_RUTA[a].y + POBLES_RUTA[b].y) / 2,
+  });
+  rutaMapa.appendChild(etiquetaKm);
+  pecesMapa[clauCarretera(a, b)] = [liniaCarretera, etiquetaKm];
+});
+
+Object.entries(POBLES_RUTA).forEach(([id, poble]) => {
+  const boto = document.createElement('button');
+  boto.type = 'button';
+  boto.className = id === DESTI_RUTA ? 'poble poble--desti' : 'poble';
+  boto.dataset.poble = id;
+  boto.textContent = poble.nom;
+  posicionaPercent(boto, poble);
+  rutaMapa.appendChild(boto);
+});
+
+const botonsPobles = [...rutaMapa.querySelectorAll('.poble')];
+
+function kmRecorreguts() {
+  let total = 0;
+  for (let i = 1; i < rutaActual.length; i++) {
+    total += veinsDe(rutaActual[i - 1]).find((veinat) => veinat.poble === rutaActual[i]).km;
+  }
+  return total;
+}
+
+function destinsPossibles() {
+  if (rutaAcabada) return [];
+  const ultim = rutaActual[rutaActual.length - 1];
+  return veinsDe(ultim).map((veinat) => veinat.poble).filter((poble) => !rutaActual.includes(poble));
+}
+
+function pintaRutaReis() {
+  const actual = rutaActual[rutaActual.length - 1];
+  const disponibles = destinsPossibles();
+
+  botonsPobles.forEach((boto) => {
+    const id = boto.dataset.poble;
+    boto.classList.toggle('visitat', rutaActual.includes(id) && id !== actual);
+    boto.classList.toggle('actual', id === actual);
+    boto.classList.toggle('possible', disponibles.includes(id));
+  });
+
+  const tramsFets = rutaActual.slice(1).map((poble, i) => clauCarretera(rutaActual[i], poble));
+  Object.entries(pecesMapa).forEach(([clau, peces]) => {
+    peces.forEach((peca) => peca.classList.toggle('fet', tramsFets.includes(clau)));
+  });
+
+  document.getElementById('rutaCami').textContent = rutaActual.map((id) => POBLES_RUTA[id].nom).join(' → ');
+  document.getElementById('rutaKm').textContent = kmRecorreguts();
+}
+
+rutaMapa.addEventListener('click', (event) => {
+  const boto = event.target.closest('.poble');
+  if (!boto || rutaAcabada) return;
+
+  const id = boto.dataset.poble;
+  const actual = rutaActual[rutaActual.length - 1];
+  if (id === actual) return;
+
+  if (!destinsPossibles().includes(id)) {
+    sacsejaElement(boto);
+    mostraMissatgeRepte(
+      'ruta',
+      rutaActual.includes(id)
+        ? `Per ${POBLES_RUTA[id].nom} ja has passat.`
+        : `No hi ha carretera directa entre ${POBLES_RUTA[actual].nom} i ${POBLES_RUTA[id].nom}.`,
+      'mal'
+    );
+    return;
+  }
+
+  rutaActual.push(id);
+
+  if (id === DESTI_RUTA) {
+    rutaAcabada = true;
+    const km = kmRecorreguts();
+    const millorKm = dijkstraMinim(ORIGEN_RUTA, DESTI_RUTA);
+    if (km === millorKm) {
+      mostraMissatgeRepte('ruta', `${km} km: és el camí més curt, el mateix que troba l’algorisme de Dijkstra.`, 'be');
+      marcaRepteSuperat('ruta');
+    } else {
+      mostraMissatgeRepte(
+        'ruta',
+        `Has arribat amb ${km} km, però hi ha un camí de ${millorKm} km. Pista: el poble més prop no sempre és el millor primer pas.`,
+        'mal'
+      );
+    }
+  } else if (!destinsPossibles().length) {
+    mostraMissatgeRepte('ruta', 'Carreró sense eixida: des d’ací només pots tornar arrere. Desfés un pas.', 'mal');
+  } else {
+    mostraMissatgeRepte('ruta', '');
+  }
+
+  pintaRutaReis();
+});
+
+function iniciaRuta() {
+  rutaActual = [ORIGEN_RUTA];
+  rutaAcabada = false;
+  pintaRutaReis();
+  mostraMissatgeRepte('ruta', '');
+}
+
+document.getElementById('rutaDesfes').addEventListener('click', () => {
+  if (rutaActual.length === 1) return;
+  rutaActual.pop();
+  rutaAcabada = false;
+  pintaRutaReis();
+  mostraMissatgeRepte('ruta', '');
+});
+document.getElementById('rutaReinicia').addEventListener('click', iniciaRuta);
+reinicisReptes.push(iniciaRuta);
+iniciaRuta();
+
+// ---------- Repte 06: La pila i la cua (LIFO i FIFO) ----------
+const OBJECTES_PILA = {
+  blau: { nom: 'regal blau', foto: 'regal-blau' },
+  roig: { nom: 'capsa roja', foto: 'regal-roig' },
+  marro: { nom: 'regal de paper', foto: 'regal-marro' },
+  bola: { nom: 'bola', foto: 'bola' },
+  ninot: { nom: 'ninot de neu', foto: 'ninot' },
+  angel: { nom: 'àngel', foto: 'angel' },
+  trencanous: { nom: 'trencanous', foto: 'trencanous' },
+  noel: { nom: 'Pare Noel', foto: 'noel' },
+};
+
+const RONDES_PILA = [
+  {
+    tipus: 'pila',
+    entra: 'apila',
+    ix: 'desapila',
+    nota: 'Una pila de regals: s’entra i s’ix per dalt.',
+    pregunta: 'Què ix ara de la pila? Toca’l.',
+    regla: 'En una pila ix l’últim que ha entrat (LIFO): el de dalt de tot.',
+    passos: ['blau', 'roig', null, 'marro', 'bola', null, null],
+  },
+  {
+    tipus: 'cua',
+    entra: 'encua',
+    ix: 'desencua',
+    nota: 'La cua per a vore els Reis: s’entra per la dreta i s’ix per l’esquerra.',
+    pregunta: 'Qui passa ara a vore els Reis? Toca’l.',
+    regla: 'En una cua ix el primer que ha arribat (FIFO): el que més temps porta esperant.',
+    passos: ['ninot', 'angel', 'trencanous', null, 'noel', null, null],
+  },
+];
+
+const pilaCodi = document.getElementById('pilaCodi');
+const pilaCaixa = document.getElementById('pilaCaixa');
+let partidaPila = null;
+
+function pintaPilaOCua() {
+  const ronda = RONDES_PILA[partidaPila.ronda];
+  pilaCodi.innerHTML = '';
+
+  ronda.passos.forEach((clauCosa, index) => {
+    const linia = document.createElement('p');
+    linia.className = 'codi__linia';
+    if (index < partidaPila.pas) linia.classList.add('feta');
+    if (index === partidaPila.pas) linia.classList.add('activa');
+
+    let text = clauCosa
+      ? `${ronda.tipus}.${ronda.entra}("${OBJECTES_PILA[clauCosa].nom}")`
+      : `${ronda.tipus}.${ronda.ix}()`;
+    if (!clauCosa && index < partidaPila.pas) {
+      text += `  → ${OBJECTES_PILA[partidaPila.eixits[index]].nom}`;
+    }
+    if (!clauCosa && index === partidaPila.pas) {
+      text += '  → ?';
+    }
+    linia.textContent = text;
+    pilaCodi.appendChild(linia);
+  });
+
+  pilaCaixa.dataset.tipus = ronda.tipus;
+  pilaCaixa.innerHTML = '';
+
+  partidaPila.dins.forEach((clauCosa) => {
+    const boto = document.createElement('button');
+    boto.type = 'button';
+    boto.className = clauCosa === partidaPila.nova ? 'cosa cosa--nova' : 'cosa';
+    boto.dataset.cosa = clauCosa;
+    boto.innerHTML = `<img src="img/retalls/${OBJECTES_PILA[clauCosa].foto}.webp" alt=""><span>${OBJECTES_PILA[clauCosa].nom}</span>`;
+    pilaCaixa.appendChild(boto);
+  });
+
+  partidaPila.nova = null;
+  document.getElementById('pilaNota').textContent = ronda.nota;
+}
+
+function avancaPasPila() {
+  const sessio = partidaPila;
+  const ronda = RONDES_PILA[partidaPila.ronda];
+  pintaPilaOCua();
+
+  if (partidaPila.pas >= ronda.passos.length) {
+    if (partidaPila.ronda + 1 === RONDES_PILA.length) {
+      mostraMissatgeRepte('pila', 'Molt bé! Pila: ix l’últim que entra. Cua: ix el primer que arriba.', 'be');
+      marcaRepteSuperat('pila');
+      return;
+    }
+
+    mostraMissatgeRepte('pila', 'Molt bé! Ara, el mateix amb una cua.', 'be');
+    setTimeout(() => {
+      if (partidaPila !== sessio) return;
+      partidaPila = { ronda: sessio.ronda + 1, pas: 0, dins: [], eixits: {}, nova: null };
+      avancaPasPila();
+    }, reduirMoviment ? 300 : 1800);
+    return;
+  }
+
+  const clauCosa = ronda.passos[partidaPila.pas];
+  if (clauCosa === null) {
+    mostraMissatgeRepte('pila', ronda.pregunta);
+    return;
+  }
+
+  setTimeout(() => {
+    if (partidaPila !== sessio) return;
+    partidaPila.dins.push(clauCosa);
+    partidaPila.nova = clauCosa;
+    partidaPila.pas++;
+    avancaPasPila();
+  }, reduirMoviment ? 0 : 700);
+}
+
+pilaCaixa.addEventListener('click', (event) => {
+  const boto = event.target.closest('.cosa');
+  if (!boto || !partidaPila) return;
+
+  const ronda = RONDES_PILA[partidaPila.ronda];
+  if (ronda.passos[partidaPila.pas] !== null) return;
+
+  const esperat = ronda.tipus === 'pila'
+    ? partidaPila.dins[partidaPila.dins.length - 1]
+    : partidaPila.dins[0];
+
+  if (boto.dataset.cosa !== esperat) {
+    sacsejaElement(boto);
+    mostraMissatgeRepte('pila', ronda.regla, 'mal');
+    return;
+  }
+
+  const tret = ronda.tipus === 'pila' ? partidaPila.dins.pop() : partidaPila.dins.shift();
+  partidaPila.eixits[partidaPila.pas] = tret;
+  partidaPila.pas++;
+  avancaPasPila();
+});
+
+function iniciaPila() {
+  partidaPila = { ronda: 0, pas: 0, dins: [], eixits: {}, nova: null };
+  avancaPasPila();
+}
+
+function iniciaSiCalPila() {
+  if (!partidaPila) iniciaPila();
+}
+
+document.getElementById('pilaReinicia').addEventListener('click', iniciaPila);
+reinicisReptes.push(() => {
+  if (partidaPila) iniciaPila();
+});
+
 // ---------- Navegació entre pestanyes i reinici general ----------
 function obriRepte(id) {
   pestanyesReptes.forEach((pestanya) => {
