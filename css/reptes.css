@@ -25,6 +25,31 @@
   color: var(--roig);
 }
 
+.reptes__premi {
+  max-width: var(--ample);
+  margin: 0 auto 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .7rem 1.1rem;
+  background: var(--or);
+  font-weight: 500;
+}
+
+.reptes__premi[hidden] {
+  display: none;
+}
+
+.reptes__premi img {
+  width: 44px;
+  height: 52px;
+  object-fit: contain;
+}
+
+.reptes__premi a {
+  font-weight: 600;
+}
+
 /* La línia central és el fons que es veu per la separació d'1 px */
 .reptes__cos {
   max-width: var(--ample);
@@ -209,6 +234,15 @@
 
 .repte__missatge[data-estat="mal"] {
   color: var(--roig);
+}
+
+.repte__ronda {
+  font-size: .85rem;
+  color: var(--gris);
+}
+
+.repte__ronda b {
+  color: var(--tinta);
 }
 
 .torn {
@@ -447,6 +481,27 @@
   outline-color: var(--or);
 }
 
+.codi b {
+  font-weight: 600;
+  color: var(--or);
+}
+
+.codi input,
+.codi select {
+  padding: .12rem .35rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--or);
+  color: var(--tinta);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.codi input {
+  width: 3.6em;
+}
+
+.codi.executant .codi__linia--bucle,
 .codi__linia.activa {
   background: rgba(216, 168, 63, .2);
 }
@@ -458,6 +513,49 @@
 .codi--passos .codi__linia.feta,
 .codi--passos .codi__linia.activa {
   opacity: 1;
+}
+
+/* Repte 01: programa l'avet */
+.bucle {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1px;
+}
+
+.eixida {
+  min-height: 16rem;
+  padding: 1.1rem 1.3rem;
+  background: #0f1612;
+  color: #9fe3b4;
+  font-family: var(--mono);
+  font-size: .95rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-x: auto;
+}
+
+.eixida__fila {
+  display: block;
+  white-space: pre;
+}
+
+.eixida i {
+  font-style: normal;
+}
+
+.eixida.ences i {
+  text-shadow: 0 0 8px currentColor;
+  animation: parpelleja 1.6s ease-in-out infinite alternate;
+}
+
+.eixida.ences i:nth-child(3n+1) { color: #ffe2a0; }
+.eixida.ences i:nth-child(3n+2) { color: #ff5a5f; animation-delay: -.5s; }
+.eixida.ences i:nth-child(3n) { color: #7dffa8; animation-delay: -1s; }
+
+.eixida.ences .eixida__fila:last-child i {
+  color: var(--or);
+  text-shadow: none;
+  animation: none;
 }
 
 /* Repte 04: mapa i ruta dels Reis */
@@ -624,6 +722,104 @@
   text-align: center;
 }
 
+/* Repte 05: llums en binari */
+.bombetes {
+  width: 100%;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding-top: 1.3rem;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  border-top: 2px solid var(--pi);
+}
+
+.bombeta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .8rem;
+  padding: 0 0 .3rem;
+  border: 0;
+  background: none;
+  color: var(--gris);
+  font-family: var(--display);
+  font-size: clamp(.75rem, 1.7vw, 1.1rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: color .25s;
+}
+
+.bombeta::before {
+  content: "";
+  position: absolute;
+  top: -1.3rem;
+  left: 50%;
+  width: 2px;
+  height: 1.3rem;
+  margin-left: -1px;
+  background: var(--pi);
+}
+
+.bombeta__llum {
+  width: clamp(1.5rem, 4.6vw, 2.8rem);
+  aspect-ratio: 3 / 4;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: rgba(18, 20, 19, .14);
+  transition: background-color .25s, box-shadow .25s;
+}
+
+.bombeta[aria-pressed="true"] {
+  color: var(--tinta);
+}
+
+.bombeta[aria-pressed="true"] .bombeta__llum {
+  background: #ffc857;
+  box-shadow: 0 0 10px 3px rgba(255, 196, 92, .85), 0 0 26px 8px rgba(255, 170, 60, .35);
+}
+
+.bombeta[aria-pressed="true"]:nth-child(3n+2) .bombeta__llum {
+  background: #ff5a5f;
+  box-shadow: 0 0 10px 3px rgba(255, 70, 76, .8), 0 0 26px 8px rgba(255, 50, 60, .3);
+}
+
+.bombeta[aria-pressed="true"]:nth-child(3n) .bombeta__llum {
+  background: #3fcf7a;
+  box-shadow: 0 0 10px 3px rgba(80, 230, 130, .8), 0 0 26px 8px rgba(60, 200, 110, .3);
+}
+
+.binari__estat {
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  color: var(--gris);
+}
+
+.binari__estat b {
+  color: var(--roig);
+  letter-spacing: 0;
+}
+
+/* Repte 07: caça l'error */
+.codi--tria .codi__linia {
+  cursor: pointer;
+}
+
+.codi--tria .codi__linia:hover {
+  background: rgba(243, 238, 228, .1);
+}
+
+.codi--tria.resolt .codi__linia {
+  pointer-events: none;
+}
+
+.codi__linia.trobada {
+  background: rgba(31, 107, 64, .7);
+}
+
 @media (max-width: 899px) {
   .reptes { padding: 5.5rem var(--marge); }
   .reptes__cos { grid-template-columns: 1fr; }
@@ -633,6 +829,9 @@
   .repte { min-height: 0; padding: 1.4rem; }
   .repte__titol { font-size: 1.85rem; }
   .codi { font-size: .78rem; }
+  .bucle,
   .estructures { grid-template-columns: 1fr; }
+  .eixida { min-height: 11rem; font-size: .86rem; }
+  .binari__estat { font-size: 1.35rem; }
   .vector li { width: 2.5rem; }
 }
