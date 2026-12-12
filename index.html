@@ -169,7 +169,7 @@
         <div class="reptes__info">
           <p class="cap-seccio__intro">El Nadal explicat amb arbres binaris, monticles, grafs i piles. Resol els reptes pas a pas.</p>
           <p class="reptes__estat">
-            <span><b id="reptesSuperats">0</b> de <span id="reptesTotal">4</span> superats</span>
+            <span><b id="reptesSuperats">0</b> de <span id="reptesTotal">5</span> superats</span>
             <button class="enllac" id="reptesReinicia" type="button">Torna a començar</button>
           </p>
         </div>
@@ -177,14 +177,39 @@
 
       <div class="reptes__cos">
         <ol class="reptes__llista" id="reptesLlista">
-          <li><button class="pestanya" type="button" data-repte="abc" aria-pressed="true"><b class="pestanya__num">02</b><span class="pestanya__nom">L’arbre binari de cerca<small>Arbres binaris</small></span><span class="pestanya__marca" aria-hidden="true"></span></button></li>
+          <li><button class="pestanya" type="button" data-repte="bucle" aria-pressed="true"><b class="pestanya__num">01</b><span class="pestanya__nom">Programa l’avet<small>Bucles</small></span><span class="pestanya__marca" aria-hidden="true"></span></button></li>
+          <li><button class="pestanya" type="button" data-repte="abc" aria-pressed="false"><b class="pestanya__num">02</b><span class="pestanya__nom">L’arbre binari de cerca<small>Arbres binaris</small></span><span class="pestanya__marca" aria-hidden="true"></span></button></li>
           <li><button class="pestanya" type="button" data-repte="munt" aria-pressed="false"><b class="pestanya__num">03</b><span class="pestanya__nom">El monticle de regals<small>Monticles</small></span><span class="pestanya__marca" aria-hidden="true"></span></button></li>
           <li><button class="pestanya" type="button" data-repte="ruta" aria-pressed="false"><b class="pestanya__num">04</b><span class="pestanya__nom">La ruta dels Reis<small>Grafs</small></span><span class="pestanya__marca" aria-hidden="true"></span></button></li>
           <li><button class="pestanya" type="button" data-repte="pila" aria-pressed="false"><b class="pestanya__num">06</b><span class="pestanya__nom">La pila i la cua<small>Piles i cues</small></span><span class="pestanya__marca" aria-hidden="true"></span></button></li>
         </ol>
 
         <div class="reptes__panells">
-          <article class="repte" id="repte-abc">
+          <article class="repte" id="repte-bucle">
+            <header class="repte__cap">
+              <p class="kicker etiqueta">Repte 01 · Bucles</p>
+              <h3 class="repte__titol">Programa l’avet</h3>
+              <p class="repte__text">Un avet de text es pinta fila a fila amb un bucle. Tria quants <b>espais</b> i quants <b>adorns</b> escriu cada fila perquè l’avet isca centrat i, després, executa el programa.</p>
+            </header>
+            <div class="bucle">
+              <div class="codi" id="bucleCodi">
+                <p class="codi__linia">files = <input id="bucleFiles" type="number" min="2" max="12" value="5" aria-label="Nombre de files"></p>
+                <p class="codi__linia">adorn = "<select id="bucleAdorn" aria-label="Caràcter de l’adorn"><option>*</option><option>o</option><option>^</option><option>#</option><option>A</option></select>"</p>
+                <p class="codi__linia codi__linia--bucle"><b>per a</b> i = 1 <b>fins a</b> files:</p>
+                <p class="codi__linia codi__linia--bucle">    espais = <select id="bucleEspais" aria-label="Espais de cada fila"><option value="zero">0</option><option value="i">i</option><option value="files-i">files − i</option><option value="files">files</option></select></p>
+                <p class="codi__linia codi__linia--bucle">    adorns = <select id="bucleAdorns" aria-label="Adorns de cada fila"><option value="i">i</option><option value="2i">2 · i</option><option value="2i-1">2 · i − 1</option><option value="files">files</option></select></p>
+                <p class="codi__linia codi__linia--bucle">    <b>escriu</b>(" " × espais + adorn × adorns)</p>
+                <p class="codi__linia"><b>escriu</b>(" " × (files − 1) + "|")</p>
+              </div>
+              <div class="eixida" id="bucleEixida" aria-label="Eixida del programa"></div>
+            </div>
+            <div class="repte__peu">
+              <button class="boto boto--roig" id="bucleExecuta" type="button">Executa el programa</button>
+              <p class="repte__missatge" id="bucleMissatge" role="status"></p>
+            </div>
+          </article>
+
+          <article class="repte" id="repte-abc" hidden>
             <header class="repte__cap">
               <p class="kicker etiqueta">Repte 02 · Arbres binaris</p>
               <h3 class="repte__titol">L’arbre binari de cerca</h3>

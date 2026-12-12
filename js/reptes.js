@@ -82,6 +82,96 @@ function posicioNodeBinari(index, nivells) {
   };
 }
 
+// ---------- Repte 01: Programa l'avet (bucles) ----------
+const FORMULES_BUCLE = {
+  zero: () => 0,
+  i: (i) => i,
+  files: (i, files) => files,
+  'files-i': (i, files) => files - i,
+  '2i': (i) => 2 * i,
+  '2i-1': (i) => 2 * i - 1,
+};
+
+const bucleCodi = document.getElementById('bucleCodi');
+const bucleEixida = document.getElementById('bucleEixida');
+const bucleFiles = document.getElementById('bucleFiles');
+const bucleAdorn = document.getElementById('bucleAdorn');
+const bucleEspais = document.getElementById('bucleEspais');
+const bucleAdorns = document.getElementById('bucleAdorns');
+let temporitzadorsBucle = [];
+
+function escriuFilaText([espais, adorns, simbol]) {
+  const fila = document.createElement('span');
+  fila.className = 'eixida__fila';
+  fila.textContent = ' '.repeat(espais);
+  for (let k = 0; k < adorns; k++) {
+    const marca = document.createElement('i');
+    marca.textContent = simbol;
+    fila.appendChild(marca);
+  }
+  bucleEixida.appendChild(fila);
+}
+
+function executaProgramaAvet(comprova) {
+  const files = clamp(Math.round(Number(bucleFiles.value)) || 2, 2, 12);
+  bucleFiles.value = files;
+
+  const filesDibuixades = [];
+  for (let i = 1; i <= files; i++) {
+    const espais = FORMULES_BUCLE[bucleEspais.value](i, files);
+    const adorns = FORMULES_BUCLE[bucleAdorns.value](i, files);
+    filesDibuixades.push([espais, adorns, bucleAdorn.value]);
+  }
+  filesDibuixades.push([files - 1, 1, '|']);
+
+  temporitzadorsBucle.forEach(clearTimeout);
+  temporitzadorsBucle = [];
+  bucleEixida.innerHTML = '';
+  bucleEixida.classList.remove('ences');
+  bucleCodi.classList.remove('executant');
+
+  if (!comprova) {
+    filesDibuixades.forEach(escriuFilaText);
+    return;
+  }
+
+  const ritme = reduirMoviment ? 0 : 110;
+  bucleCodi.classList.add('executant');
+  mostraMissatgeRepte('bucle', 'Executant…');
+
+  filesDibuixades.forEach((fila, index) => {
+    temporitzadorsBucle.push(setTimeout(() => escriuFilaText(fila), index * ritme));
+  });
+
+  temporitzadorsBucle.push(setTimeout(() => {
+    bucleCodi.classList.remove('executant');
+    const esCentrat = bucleEspais.value === 'files-i';
+    const creixBe = bucleAdorns.value === '2i-1';
+
+    if (esCentrat && creixBe) {
+      bucleEixida.classList.add('ences');
+      mostraMissatgeRepte('bucle', `Perfecte! Un avet de ${files} files amb un sol bucle.`, 'be');
+      marcaRepteSuperat('bucle');
+    } else if (creixBe) {
+      mostraMissatgeRepte('bucle', 'Els adorns estan bé, però l’avet no ix centrat: cada fila necessita un espai menys que l’anterior.', 'mal');
+    } else if (esCentrat) {
+      mostraMissatgeRepte('bucle', 'Està centrat, però les files no creixen com en un avet: haurien de tindre 1, 3, 5, 7… adorns.', 'mal');
+    } else {
+      mostraMissatgeRepte('bucle', 'Això encara no és un avet. Prova a canviar els espais i els adorns de cada fila.', 'mal');
+    }
+  }, filesDibuixades.length * ritme));
+}
+
+document.getElementById('bucleExecuta').addEventListener('click', () => executaProgramaAvet(true));
+bucleFiles.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') executaProgramaAvet(true);
+});
+reinicisReptes.push(() => {
+  executaProgramaAvet(false);
+  mostraMissatgeRepte('bucle', '');
+});
+executaProgramaAvet(false);
+
 // ---------- Repte 02: L'arbre binari de cerca ----------
 const ABC_SERIES = [
   [24, 12, 31, 6, 18, 25, 5, 28, 15],
